@@ -45,7 +45,7 @@ let handler = async (m, { conn, usedPrefix }) => {
 *│ ♡* .github
 *│ ♡* .𝖧𝖽
 *│ ♡* .ibtn
-*│ ♡* .imgbbshadow
+*│ ♡* .imgbbjennie
 *│ ♡* .inspect <enlace>
 *│ ♡* .inspeccionar <enlace>
 *│ ♡* .idgp
