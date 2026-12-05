@@ -15,14 +15,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yosue891/SHADOW-BOT-MD.git"
+    "url": "git+https://github.com/Shxdowlyn/Jennie-bot-pro.git"
   },
   "author": "shxdow",
   "license": "MIT-License",
   "bugs": {
-    "url": "https://github.com/yosue891/SHADOW-BOT-MD.git/issues"
+    "url": "https://github.com/Shxdowlyn/Jennie-bot-pro.git/issues"
   },
-  "homepage": "https://github.com/yosue891/SHADOW-BOT-MD.git#readme",
+  "homepage": "https://github.com/Shxdowlyn/Jennie-bot-pro.git#readme",
   "dependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@hapi/boom": "^10.0.1",
