@@ -343,7 +343,7 @@ if (!state.creds.registered && (opcion === '2' || methodCode) && global._pairing
   }, 2000)
 }
 
-const lidCache = global.__shadowLidCache || (global.__shadowLidCache = new Map())
+const lidCache = global.__jennieLidCache || (global.__jennieLidCache = new Map())
 const MAX_LID_CACHE = 5000
 function setLidCache(k, v) {
 if (lidCache.size >= MAX_LID_CACHE) lidCache.delete(lidCache.keys().next().value)
