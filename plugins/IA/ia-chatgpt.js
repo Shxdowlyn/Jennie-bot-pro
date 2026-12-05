@@ -41,7 +41,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
             message: {
                 locationMessage: {
                     name: 'ChatGPT • Premium 👑',
-                    jpegThumbnail: await (await fetch('https://files.catbox.moe/s2ajod.jpg')).buffer(),
+                    jpegThumbnail: await (await fetch('https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FJennieface.jpg')).buffer(),
                     vcard:
                         'BEGIN:VCARD\n' +
                         'VERSION:3.0\n' +
