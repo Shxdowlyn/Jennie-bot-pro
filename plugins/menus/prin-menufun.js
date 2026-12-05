@@ -1,8 +1,12 @@
-import fs from 'fs'
-import { prepareWAMessageMedia, generateWAMessageFromContent } from "@whiskeysockets/baileys"
 
-const botname = "SHADOW-BOT-MD"
-const channelRD = global.channelRD || { id: "0@newsletter", name: "Shadow Channel" }
+import { prepareWAMessageMedia, generateWAMessageFromContent } from '@whiskeysockets/baileys'
+
+const botname = "JENNIE'S WORLD"
+
+const channelRD = global.channelRD || {
+  id: '120363413502635405@newsletter',
+  name: "JENNIE'S WORLD"
+}
 
 let handler = async (m, { conn, usedPrefix }) => {
   try {
@@ -12,79 +16,95 @@ let handler = async (m, { conn, usedPrefix }) => {
     let nombre = await conn.getName(m.sender)
     let limite = user.limit || 0
     let totalreg = Object.keys(global.db.data.users).length
-    let groupsCount = Object.values(conn.chats).filter(v => v.id.endsWith('@g.us')).length
+    let groupsCount = Object.values(conn.chats).filter(v => v.id?.endsWith('@g.us')).length
     let muptime = clockString(process.uptime() * 1000)
 
     let infoUser = `
-🎄 ʜᴏʟᴀ, ${nombre} 🎅
-*« La magia de Shadow Garden te desea Feliz Navidad... »* ❄️
+୨ৎ ʜᴏʟᴀ, ${nombre} ♡
+*Bienvenido/a a JENNIE'S WORLD.*
 
-*乂 🎄 ɪɴꜰᴏ ᴅᴇʟ ᴜꜱᴜᴀʀɪᴏ 🎅*
-┌  ◦ ᴇꜱᴛᴀᴅᴏ: ᴜꜱᴜᴀʀɪᴏ 🕯️
-└  ◦ ʟíᴍɪᴛᴇ: ${limite} 🩸
+*乂 ♡ ɪɴꜰᴏ ᴅᴇʟ ᴜꜱᴜᴀʀɪᴏ*
+┌  ◦ ᴇꜱᴛᴀᴅᴏ: ᴜꜱᴜᴀʀɪᴏ
+└  ◦ ʟíᴍɪᴛᴇ: ${limite}
 
-*乂 🕸️ ɪɴꜰᴏ ᴅᴇ ʟᴀ ꜱᴏᴍʙʀᴀ ⚰️*
-┌  ◦ ᴄíʀᴄᴜʟᴏꜱ: ${groupsCount} 🏰
-│  ◦ ᴛɪᴇᴍᴘᴏ ᴀᴄᴛɪᴠᴏ: ${muptime} ⏳
-│  ◦ ᴀʟᴍᴀꜱ: ${totalreg} 👻
-└  ◦ ʀᴇɪɴᴏ: ʟɪɴᴜx 🌘
+*乂 ୨ৎ ɪɴꜰᴏ ᴅᴇʟ ʙᴏᴛ*
+┌  ◦ ɢʀᴜᴘᴏꜱ: ${groupsCount}
+│  ◦ ᴛɪᴇᴍᴘᴏ ᴀᴄᴛɪᴠᴏ: ${muptime}
+│  ◦ ᴜꜱᴜᴀʀɪᴏꜱ: ${totalreg}
+└  ◦ ꜱɪꜱᴛᴇᴍᴀ: ʟɪɴᴜx
 `.trim()
 
     let comandosOwner = `
-*╭──* 🎄 \`JUEGOS NAVIDEÑOS\` *🎅*
-*│ ❄️*  .morder @tag
-*│ ❄️*  .8ball <pregunta>
-*│ ❄️*  .afk [razón]
-*│ ❄️*  .gay <@tag>
-*│ ❄️*  .lesbiana <@tag>
-*│ ❄️*  .pajero <@tag>
-*│ ❄️*  .pajera <@tag>
-*│ ❄️*  .puto <@tag>
-*│ ❄️*  .puta <@tag>
-*│ ❄️*  .manco <@tag>
-*│ ❄️*  .manca <@tag>
-*│ ❄️*  .rata <@tag>
-*│ ❄️*  .prostituta <@tag>
-*│ ❄️*  .prostituto <@tag>
-*│ ❄️*  .confesar <número mensaje>
-*│ ❄️*  .consejo
-*│ ❄️*  .esclavizar
-*│ ❄️*  .liberar
-*│ ❄️*  .esclavos
-*│ ❄️*  .formarpareja
-*│ ❄️*  .formarpareja5
-*│ ❄️*  .meme
-*│ ❄️*  .nombreshadow *<texto>*
-*│ ❄️*  .pedido <mensaje>|<cantidad>
-*│ ❄️*  .piropo
-*│ ❄️*  .shadowbug
-*│ ❄️*  .top *<texto>*
-*│ ❄️*  .formartrio @usuario1 @usuario2
-*╰─────────────╯*`.trim()
+*╭──* ୨ৎ \`JUEGOS Y DIVERSIÓN\` ♡
+*│ ♡* .morder @tag
+*│ ♡* .8ball <pregunta>
+*│ ♡* .afk [razón]
+*│ ♡* .gay <@tag>
+*│ ♡* .lesbiana <@tag>
+*│ ♡* .pajero <@tag>
+*│ ♡* .pajera <@tag>
+*│ ♡* .puto <@tag>
+*│ ♡* .puta <@tag>
+*│ ♡* .manco <@tag>
+*│ ♡* .manca <@tag>
+*│ ♡* .rata <@tag>
+*│ ♡* .prostituta <@tag>
+*│ ♡* .prostituto <@tag>
+*│ ♡* .confesar <número mensaje>
+*│ ♡* .consejo
+*│ ♡* .esclavizar
+*│ ♡* .liberar
+*│ ♡* .esclavos
+*│ ♡* .formarpareja
+*│ ♡* .formarpareja5
+*│ ♡* .meme
+*│ ♡* .nombrejennie <texto>
+*│ ♡* .pedido <mensaje>|<cantidad>
+*│ ♡* .piropo
+*│ ♡* .jenniebug
+*│ ♡* .top <texto>
+*│ ♡* .formartrio @usuario1 @usuario2
+*╰─────────────╯`.trim()
 
     let finalMenu = infoUser + '\n\n' + comandosOwner
     let videoUrl = 'https://u.pone.rs/xebihqko.jpg'
 
-    let vcard = `BEGIN:VCARD\nVERSION:3.0\nN:;Itachi;;;\nFN:Itachi\nitem1.TEL;waid=13135550002:+1 (313) 555-0002\nitem1.X-ABLabel:Celular\nEND:VCARD`
+    let vcard = `BEGIN:VCARD
+VERSION:3.0
+N:;Jennie's World;;;
+FN:JENNIE'S WORLD
+ORG:JENNIE'S WORLD
+END:VCARD`
+
     let qkontak = {
-      key: { fromMe: false, participant: "0@s.whatsapp.net", remoteJid: "status@broadcast" },
-      message: { contactMessage: { displayName: "SHADOW-BOT-MD", vcard: vcard } }
+      key: {
+        fromMe: false,
+        participant: '0@s.whatsapp.net',
+        remoteJid: 'status@broadcast'
+      },
+      message: {
+        contactMessage: {
+          displayName: "JENNIE'S WORLD",
+          vcard
+        }
+      }
     }
 
-    await m.react('🎄')
+    await m.react('୨ৎ')
 
     let media
+
     try {
-      const ctrl = new AbortController()
-      const t = setTimeout(() => ctrl.abort(), 8000)
-      media = await prepareWAMessageMedia({ image: { url: videoUrl } }, { upload: conn.waUploadToServer })
-      clearTimeout(t)
+      media = await prepareWAMessageMedia(
+        { image: { url: videoUrl } },
+        { upload: conn.waUploadToServer }
+      )
     } catch {
       try {
-        const ctrl2 = new AbortController()
-        const t2 = setTimeout(() => ctrl2.abort(), 8000)
-        media = await prepareWAMessageMedia({ video: { url: videoUrl }, gifPlayback: true }, { upload: conn.waUploadToServer })
-        clearTimeout(t2)
+        media = await prepareWAMessageMedia(
+          { video: { url: videoUrl }, gifPlayback: true },
+          { upload: conn.waUploadToServer }
+        )
       } catch {
         media = null
       }
@@ -94,52 +114,60 @@ let handler = async (m, { conn, usedPrefix }) => {
       viewOnceMessage: {
         message: {
           interactiveMessage: {
-            body: { text: finalMenu },
-            footer: { text: "🎄 " + botname + " 🎅" },
+            body: {
+              text: finalMenu
+            },
+
+            footer: {
+              text: "୨ৎ JENNIE'S WORLD ♡"
+            },
+
             header: media ? {
               hasMediaAttachment: true,
               imageMessage: media.imageMessage,
               videoMessage: media.videoMessage
             } : undefined,
+
             nativeFlowMessage: {
               buttons: [
                 {
-                  name: "cta_url",
+                  name: 'cta_url',
                   buttonParamsJson: JSON.stringify({
-                    display_text: "🎄 Canal Oficial 🎅",
-                    url: "https://whatsapp.com/channel/0029VbArz9fAO7RGy2915k3O"
+                    display_text: '୨ৎ Canal Oficial',
+                    url: 'https://whatsapp.com/channel/0029VbDnvbMGZNCn9QInkB24'
                   })
                 },
                 {
-                  name: "quick_reply",
+                  name: 'quick_reply',
                   buttonParamsJson: JSON.stringify({
-                    display_text: "💻 Code 🎄",
+                    display_text: '♡ Code',
                     id: `${usedPrefix}code`
                   })
                 },
                 {
-                  name: "quick_reply",
+                  name: 'quick_reply',
                   buttonParamsJson: JSON.stringify({
-                    display_text: "❄️ Ping ⚡",
+                    display_text: '୨ৎ Ping',
                     id: `${usedPrefix}ping`
                   })
                 },
                 {
-                  name: "quick_reply",
+                  name: 'quick_reply',
                   buttonParamsJson: JSON.stringify({
-                    display_text: "🕯️ QR 🕸️",
+                    display_text: '♡ QR',
                     id: `${usedPrefix}qr`
                   })
                 },
                 {
-                  name: "quick_reply",
+                  name: 'quick_reply',
                   buttonParamsJson: JSON.stringify({
-                    display_text: "👑 Lord Shadow 🎅",
+                    display_text: '୨ৎ Jennie',
                     id: `${usedPrefix}owner`
                   })
                 }
               ]
             },
+
             contextInfo: {
               mentionedJid: [m.sender],
               isForwarded: true,
@@ -153,14 +181,19 @@ let handler = async (m, { conn, usedPrefix }) => {
           }
         }
       }
-    }, { quoted: qkontak })
+    }, {
+      quoted: qkontak
+    })
 
     await conn.relayMessage(m.chat, msg.message, {})
     await delay(400)
 
   } catch (e) {
     console.error(e)
-    await conn.sendMessage(m.chat, { text: `✘ Un fallo ha surgido en el menú de diversión: ${e.message}` })
+
+    await conn.sendMessage(m.chat, {
+      text: `୨ৎ Error en el menú de JENNIE'S WORLD: ${e.message}`
+    })
   }
 }
 
@@ -175,5 +208,8 @@ function clockString(ms) {
   const h = isNaN(ms) ? '--' : Math.floor(ms / 3600000)
   const m = isNaN(ms) ? '--' : Math.floor(ms / 60000) % 60
   const s = isNaN(ms) ? '--' : Math.floor(ms / 1000) % 60
-  return [h, m, s].map(v => v.toString().padStart(2, '0')).join(':')
-                                    }
+
+  return [h, m, s]
+    .map(v => v.toString().padStart(2, '0'))
+    .join(':')
+}
