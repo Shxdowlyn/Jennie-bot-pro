@@ -32,8 +32,8 @@ global.titulowm = "Jennie"
 global.currency = "¢ Pesos"
 global.michipg = "https://i.ibb.co/3NfYh9k/default-avatar.png"
 global.icono = "https://i.ibb.co/3NfYh9k/default-avatar.png"
-global.idcanal = "120363403739366547@newsletter"
-global.idcanal2 = "120363403739366547@newsletter"
+global.idcanal = "120363413502635405@newsletter"
+global.idcanal2 = "120363413502635405@newsletter"
 global.banner = "https://i.ibb.co/3NfYh9k/default-avatar.png"
 global.catalogo = fs.readFileSync('./lib/catalogo.jpg')
 
