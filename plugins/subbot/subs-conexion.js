@@ -585,7 +585,9 @@ export async function MichiJadiBot(options) {
       if (!global.conns.includes(sock)) global.conns.push(sock)
       if (options.fromCommand && m?.chat && conn?.sendMessage) {
         const userSender = m?.sender || userJid
-        await conn.sendMessage(m.chat, { text: isSubBotConnected(userSender) ? `> @${userSender.split('@')[0]}, ❐ Has registrado un nuevo _shadow_ *Sub-Bot* 👻` : `> ❀ Has registrado un nuevo *Sub-Bot!* [@${userSender.split('@')[0]}]`, mentions: [userSender] }, { quoted: m }).catch(() => {})
+        await conn.sendMessage(m.chat, { text: isSubBotConnected(userSender)
+  ? `> @${userSender.split('@')[0]}, ❐ Has registrado un nuevo Sub-Bot.`
+  : `> ❀ Has registrado un nuevo *Sub-Bot!* [@${userSender.split('@')[0]}]`, mentions: [userSender] }, { quoted: m }).catch(() => {})
       }
     }
   }
