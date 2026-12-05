@@ -1,0 +1,12 @@
+{
+  "10292336": {
+    "name": "Blue Archive",
+    "tags": ["BA"],
+    "characters": [
+      {
+        "id": "815839",
+        "name": "Adara",
+        "gender": "Mujer",
+        "tags": ["aru_(blue_archive)"],
+        "value": 100
+      }
