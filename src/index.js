@@ -467,7 +467,7 @@ await joinChannels(conn)
   const number = conn.user.id?.split(':')[0]?.split('@')[0] || '—'
   console.log('\n' + boxen(
     chalk.greenBright.bold('   𐙚₊˚ BOT CONECTADO EXITOSAMENTE\n\n') +
-    chalk.white('  🤖 Bot        ') + chalk.cyan('ShadowBot\n') +
+    chalk.white('  🤖 Bot        ') + chalk.cyan('JennieBot\n') +
     chalk.white('  👤 Cuenta     ') + chalk.cyan(userName) + '\n' +
     chalk.white('  📱 Número     ') + chalk.cyan(number) + '\n' +
     chalk.white('  🟢 Node.js    ') + chalk.cyan(process.version) + '\n' +
