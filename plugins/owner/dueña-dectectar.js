@@ -1,215 +1,89 @@
+import fs from 'fs'
+import path from 'path'
 
-import { prepareWAMessageMedia, generateWAMessageFromContent } from '@whiskeysockets/baileys'
+const RAIZ = path.join(process.cwd(), 'plugins')
 
-const botname = "JENNIE'S WORLD"
-
-const channelRD = global.channelRD || {
-  id: '120363413502635405@newsletter',
-  name: "JENNIE'S WORLD"
-}
-
-let handler = async (m, { conn, usedPrefix }) => {
-  try {
-    const delay = ms => new Promise(res => setTimeout(res, ms))
-
-    let user = global.db.data.users[m.sender] || {}
-    let nombre = await conn.getName(m.sender)
-    let limite = user.limit || 0
-    let totalreg = Object.keys(global.db.data.users).length
-    let groupsCount = Object.values(conn.chats).filter(v => v.id?.endsWith('@g.us')).length
-    let muptime = clockString(process.uptime() * 1000)
-
-    let infoUser = `
-୨ৎ ʜᴏʟᴀ, ${nombre} ♡
-*Bienvenido/a a JENNIE'S WORLD.*
-
-*乂 ♡ ɪɴꜰᴏ ᴅᴇʟ ᴜꜱᴜᴀʀɪᴏ*
-┌  ◦ ᴇꜱᴛᴀᴅᴏ: ᴜꜱᴜᴀʀɪᴏ
-└  ◦ ʟíᴍɪᴛᴇ: ${limite}
-
-*乂 ୨ৎ ɪɴꜰᴏ ᴅᴇʟ ʙᴏᴛ*
-┌  ◦ ɢʀᴜᴘᴏꜱ: ${groupsCount}
-│  ◦ ᴛɪᴇᴍᴘᴏ ᴀᴄᴛɪᴠᴏ: ${muptime}
-│  ◦ ᴜꜱᴜᴀʀɪᴏꜱ: ${totalreg}
-└  ◦ ꜱɪꜱᴛᴇᴍᴀ: ʟɪɴᴜx
-`.trim()
-
-    let comandosOwner = `
-*╭──* ୨ৎ \`JUEGOS Y DIVERSIÓN\` ♡
-*│ ♡* .morder @tag
-*│ ♡* .8ball <pregunta>
-*│ ♡* .afk [razón]
-*│ ♡* .gay <@tag>
-*│ ♡* .lesbiana <@tag>
-*│ ♡* .pajero <@tag>
-*│ ♡* .pajera <@tag>
-*│ ♡* .puto <@tag>
-*│ ♡* .puta <@tag>
-*│ ♡* .manco <@tag>
-*│ ♡* .manca <@tag>
-*│ ♡* .rata <@tag>
-*│ ♡* .prostituta <@tag>
-*│ ♡* .prostituto <@tag>
-*│ ♡* .confesar <número mensaje>
-*│ ♡* .consejo
-*│ ♡* .esclavizar
-*│ ♡* .liberar
-*│ ♡* .esclavos
-*│ ♡* .formarpareja
-*│ ♡* .formarpareja5
-*│ ♡* .meme
-*│ ♡* .nombrejennie <texto>
-*│ ♡* .pedido <mensaje>|<cantidad>
-*│ ♡* .piropo
-*│ ♡* .jenniebug
-*│ ♡* .top <texto>
-*│ ♡* .formartrio @usuario1 @usuario2
-*╰─────────────╯`.trim()
-
-    let finalMenu = infoUser + '\n\n' + comandosOwner
-    let videoUrl = 'https://u.pone.rs/xebihqko.jpg'
-
-    let vcard = `BEGIN:VCARD
-VERSION:3.0
-N:;Jennie's World;;;
-FN:JENNIE'S WORLD
-ORG:JENNIE'S WORLD
-END:VCARD`
-
-    let qkontak = {
-      key: {
-        fromMe: false,
-        participant: '0@s.whatsapp.net',
-        remoteJid: 'status@broadcast'
-      },
-      message: {
-        contactMessage: {
-          displayName: "JENNIE'S WORLD",
-          vcard
-        }
-      }
-    }
-
-    await m.react('୨ৎ')
-
-    let media
+function listarPlugins(dir = RAIZ, base = '', out = []) {
+    let entradas = []
 
     try {
-      media = await prepareWAMessageMedia(
-        { image: { url: videoUrl } },
-        { upload: conn.waUploadToServer }
-      )
+        entradas = fs.readdirSync(dir, { withFileTypes: true })
     } catch {
-      try {
-        media = await prepareWAMessageMedia(
-          { video: { url: videoUrl }, gifPlayback: true },
-          { upload: conn.waUploadToServer }
-        )
-      } catch {
-        media = null
-      }
+        return out
     }
 
-    const msg = generateWAMessageFromContent(m.chat, {
-      viewOnceMessage: {
-        message: {
-          interactiveMessage: {
-            body: {
-              text: finalMenu
-            },
+    for (const e of entradas) {
+        if (e.name.startsWith('.')) continue
 
-            footer: {
-              text: "୨ৎ JENNIE'S WORLD ♡"
-            },
+        const rel = base ? `${base}/${e.name}` : e.name
 
-            header: media ? {
-              hasMediaAttachment: true,
-              imageMessage: media.imageMessage,
-              videoMessage: media.videoMessage
-            } : undefined,
-
-            nativeFlowMessage: {
-              buttons: [
-                {
-                  name: 'cta_url',
-                  buttonParamsJson: JSON.stringify({
-                    display_text: '୨ৎ Canal Oficial',
-                    url: 'https://whatsapp.com/channel/0029VbDnvbMGZNCn9QInkB24'
-                  })
-                },
-                {
-                  name: 'quick_reply',
-                  buttonParamsJson: JSON.stringify({
-                    display_text: '♡ Code',
-                    id: `${usedPrefix}code`
-                  })
-                },
-                {
-                  name: 'quick_reply',
-                  buttonParamsJson: JSON.stringify({
-                    display_text: '୨ৎ Ping',
-                    id: `${usedPrefix}ping`
-                  })
-                },
-                {
-                  name: 'quick_reply',
-                  buttonParamsJson: JSON.stringify({
-                    display_text: '♡ QR',
-                    id: `${usedPrefix}qr`
-                  })
-                },
-                {
-                  name: 'quick_reply',
-                  buttonParamsJson: JSON.stringify({
-                    display_text: '୨ৎ Jennie',
-                    id: `${usedPrefix}owner`
-                  })
-                }
-              ]
-            },
-
-            contextInfo: {
-              mentionedJid: [m.sender],
-              isForwarded: true,
-              forwardingScore: 999,
-              forwardedNewsletterMessageInfo: {
-                newsletterJid: channelRD.id,
-                serverMessageId: '',
-                newsletterName: channelRD.name
-              }
-            }
-          }
+        if (e.isDirectory()) {
+            listarPlugins(path.join(dir, e.name), rel, out)
+        } else if (e.name.endsWith('.js')) {
+            out.push(rel)
         }
-      }
-    }, {
-      quoted: qkontak
-    })
+    }
 
-    await conn.relayMessage(m.chat, msg.message, {})
-    await delay(400)
-
-  } catch (e) {
-    console.error(e)
-
-    await conn.sendMessage(m.chat, {
-      text: `୨ৎ Error en el menú de JENNIE'S WORLD: ${e.message}`
-    })
-  }
+    return out
 }
 
-handler.help = ['menufun']
-handler.tags = ['main']
-handler.command = ['menufun']
-handler.register = true
+let handler = async (m, { conn }) => {
+    try {
+        await m.react('👁️')
+
+        const files = listarPlugins()
+
+        let response = `୨ৎ *JENNIE'S WORLD • ANÁLISIS DE PLUGINS*\n\n`
+        response += `Iniciando el análisis de los archivos del sistema...\n\n`
+        response += `📂 *Plugins detectados:* ${files.length}\n`
+        response += `━━━━━━━━━━━━━━━━━━━\n\n`
+
+        let hasErrors = false
+        let errorCount = 0
+
+        for (const file of files) {
+            try {
+                await import(path.join(RAIZ, file))
+            } catch (error) {
+                hasErrors = true
+                errorCount++
+
+                const stackLines = String(error.stack || '').split('\n')
+                const errorLineMatch = stackLines[0]?.match(/:(\d+):\d+/)
+                const errorLine = errorLineMatch ? errorLineMatch[1] : 'Desconocida'
+
+                response += `⚠️ *Error detectado*\n`
+                response += `📁 Archivo: *${file}*\n`
+                response += `📝 Motivo: *${error.message || error}*\n`
+                response += `📍 Línea: *${errorLine}*\n`
+                response += `━━━━━━━━━━━━━━━━━━━\n\n`
+            }
+        }
+
+        if (!hasErrors) {
+            response += `✨ *Análisis completado.*\n`
+            response += `୨ৎ No se detectaron errores de carga en los plugins.\n`
+        } else {
+            response += `⚠️ *Resumen del análisis*\n`
+            response += `❌ Errores detectados: *${errorCount}*\n`
+            response += `📂 Archivos analizados: *${files.length}*\n`
+            response += `୨ৎ Revisa los archivos señalados.\n`
+        }
+
+        await m.reply(response)
+        await m.react(hasErrors ? '⚠️' : '✔️')
+
+    } catch (err) {
+        await m.react('💀')
+        await m.reply(
+            `୨ৎ *JENNIE'S WORLD • ERROR INTERNO*\n\n` +
+            `📝 Error: *${err.message}*`
+        )
+    }
+}
+
+handler.command = ['detectarsyntax', 'detectar', 'checksyntax']
+handler.help = ['detectarsyntax']
+handler.tags = ['owner']
 
 export default handler
-
-function clockString(ms) {
-  const h = isNaN(ms) ? '--' : Math.floor(ms / 3600000)
-  const m = isNaN(ms) ? '--' : Math.floor(ms / 60000) % 60
-  const s = isNaN(ms) ? '--' : Math.floor(ms / 1000) % 60
-
-  return [h, m, s]
-    .map(v => v.toString().padStart(2, '0'))
-    .join(':')
-}
