@@ -1,0 +1,40 @@
+
+const handler = async (m, { conn, isOwner }) => {
+  const chats = Object.entries(global.db.data.chats)
+    .filter(([jid, chat]) => chat.isBanned)
+
+  const users = Object.entries(global.db.data.users)
+    .filter(([jid, user]) => user.banned)
+
+  const caption = `
+╔══✦ ୨ৎ ✦══╗
+      𝐉𝐄𝐍𝐍𝐈𝐄'𝐒 𝐖𝐎𝐑𝐋𝐃
+       𝐋𝐈𝐒𝐓𝐀 𝐃𝐄 𝐁𝐋𝐎𝐐𝐔𝐄𝐀𝐃𝐎𝐒
+╚══✦ ୨ৎ ✦══╝
+
+👤 *Usuarios bloqueados:*
+├ Total: ${users.length}
+${users.length
+  ? users.map(([jid]) => `├ ${isOwner ? '@' + jid.split('@')[0] : jid}`).join('\n')
+  : '├ Ninguno'}
+└────
+
+💬 *Grupos bloqueados:*
+├ Total: ${chats.length}
+${chats.length
+  ? chats.map(([jid]) => `├ ${jid}`).join('\n')
+  : '├ Ninguno'}
+└────
+
+𐙚 *JENNIE'S WORLD*
+`.trim()
+
+  await m.reply(caption, null, {
+    mentions: conn.parseMention(caption)
+  })
+}
+
+handler.command = ['banlist', 'listban']
+handler.rowner = true
+
+export default handler
