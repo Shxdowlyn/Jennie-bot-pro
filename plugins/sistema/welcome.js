@@ -51,7 +51,7 @@ function extractUserId(rawUser, groupMetadata) {
         id = `${num}@s.whatsapp.net`
       }
     }
-    const cachedReal = global.__shadowLidCache?.get(id)
+    const cachedReal = global.__jennieLidCache?.get(id)
     if (cachedReal && !cachedReal.endsWith('@lid')) {
       id = cachedReal
     }
