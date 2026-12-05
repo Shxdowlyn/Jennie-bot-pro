@@ -18,7 +18,7 @@ let handlerUnreg = async (m, { conn }) => {
   }, { quoted: m })
 
   await conn.sendMessage(m.chat, {
-    document: { url: 'https://files.catbox.moe/4vjomv.jpg' },
+    document: { url: 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FJennieface.jpg' },
     mimetype: 'application/pdf',
     fileName: '୨ৎ Registro Anulado 𐙚',
     caption: '『♡』 El registro ha sido eliminado correctamente...'
