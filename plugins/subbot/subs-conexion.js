@@ -136,7 +136,7 @@ function resolveAnyLidToJid(jid, participants = []) {
   return jid
 }
 
-const _lidCache = global.__shadowLidCache || (global.__shadowLidCache = new Map())
+const _lidCache = global.__jennieLidCache || (global.__jennieLidCache = new Map())
 
 async function resolveSenderToPhone(sender, m, conn) {
   const directCandidates = [
