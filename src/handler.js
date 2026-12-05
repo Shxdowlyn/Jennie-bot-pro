@@ -4,6 +4,7 @@ import { getGroup, invalidateGroup } from "../lib/group-cache.js";
 import { fileURLToPath } from "url";
 import path, { join } from "path";
 import fs from "fs";
+
 const isNumber = x => typeof x === "number" && !isNaN(x);
 const printModule = await import("../lib/print.js").then(m => m.default).catch(() => null);
 
@@ -205,8 +206,8 @@ function sameIdentity(a, b, conn) {
     if (na === nb) return true;
 
     const mappedA = na.endsWith("@lid") ? (global.__jennieLidCache?.get(na) || na) : na;
-const mappedB = nb.endsWith("@lid") ? (global.__jennieLidCache?.get(nb) || nb) : nb;
-if (mappedA === mappedB) return true;
+    const mappedB = nb.endsWith("@lid") ? (global.__jennieLidCache?.get(nb) || nb) : nb;
+    if (mappedA === mappedB) return true;
 
     const aa = jidNumber(mappedA, conn) || jidNumber(na, conn);
     const bb = jidNumber(mappedB, conn) || jidNumber(nb, conn);
@@ -238,7 +239,7 @@ function findParticipant(participants, candidates, conn, lookup) {
             if (!cand) continue;
             const norm = normalizeJid(cand, conn);
             if (!norm) continue;
-            const mapped = norm.endsWith("@lid") ? (global.__shadowLidCache?.get(norm) || norm) : norm;
+            const mapped = norm.endsWith("@lid") ? (global.__jennieLidCache?.get(norm) || norm) : norm;
             let hit = lookup.get(norm) || lookup.get(mapped);
             if (hit) return hit;
             const num = jidNumber(mapped, conn) || jidNumber(norm, conn);
@@ -261,7 +262,7 @@ function normalizeParticipant(participant, conn) {
         const cleanLid = normalizeJid(participant.lid, conn);
         const cleanPn = normalizeJid(phoneNumber, conn);
         if (cleanLid && cleanPn && cleanLid.endsWith("@lid") && !cleanPn.endsWith("@lid")) {
-            const lidCache = global.__shadowLidCache || (global.__shadowLidCache = new Map());
+            const lidCache = global.__jennieLidCache || (global.__jennieLidCache = new Map());
             setLidEntry(lidCache, cleanLid, cleanPn);
         }
     }
@@ -284,7 +285,7 @@ function syncBotLidCache() {
     if (connsLen === lastLidSyncCount && now - lastLidSyncTs < 5000) return;
     lastLidSyncTs = now;
     lastLidSyncCount = connsLen;
-    const lidCache = global.__shadowLidCache || (global.__shadowLidCache = new Map());
+    const lidCache = global.__jennieLidCache || (global.__jennieLidCache = new Map());
     const allSockets = [global.conn, ...(Array.isArray(global.conns) ? global.conns : [])].filter(Boolean);
     for (const sock of allSockets) {
         const rawId = sock.user?.id || sock.user?.jid || sock.authState?.creds?.me?.id || '';
@@ -448,7 +449,7 @@ export async function handler(chatUpdate) {
     m = smsg(this, m) || m;
     if (!m || !m.sender || !m.chat || m.chat === "status@broadcast" || m.chat.endsWith("@newsletter")) return;
 
-    const lidCache = global.__shadowLidCache || (global.__shadowLidCache = new Map());
+    const lidCache = global.__jennieLidCache || (global.__jennieLidCache = new Map());
     const learnLidPair = (a, b) => {
         if (!a || !b) return;
         const na = normalizeJid(a, this);
@@ -842,7 +843,6 @@ export async function handler(chatUpdate) {
     if (m.sender && user) user.exp += m.exp;
     if (!opts["noprint"] && m.isCommand) await printModule?.(m, this).catch(err => console.warn(err));
 }
-
 
 global.dfail = (type, m, conn) => {
     const msg = {
