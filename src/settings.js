@@ -34,7 +34,7 @@ global.michipg = "https://i.ibb.co/3NfYh9k/default-avatar.png"
 global.icono = "https://i.ibb.co/3NfYh9k/default-avatar.png"
 global.idcanal = "120363413502635405@newsletter"
 global.idcanal2 = "120363413502635405@newsletter"
-global.banner = "https://i.ibb.co/3NfYh9k/default-avatar.png"
+global.banner = "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FJenniebotbanner.jpg"
 global.catalogo = fs.readFileSync('./lib/catalogo.jpg')
 
 global.group = ".?mode=ems_copy_t"
