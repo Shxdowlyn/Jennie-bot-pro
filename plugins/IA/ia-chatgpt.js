@@ -10,8 +10,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         `Escribe tu pregunta después del comando.\n\n` +
         `❖ *Ejemplos:*\n` +
         `▸ ${usedPrefix + command} Cuéntame un cuento\n` +
-        `▸ ${usedPrefix + command} Escríbeme un código para una felicitación\n` +
-        `▸ ${usedPrefix + command} ¿Cuál es el significado de las sombras?`
+        `▸ ${usedPrefix + command} Escríbeme un código para una felicitación\n` 
 
         return conn.sendMessage(m.chat, { text: helpMsg }, { quoted: m })
     }
