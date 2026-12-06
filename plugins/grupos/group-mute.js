@@ -28,7 +28,7 @@ function lidCacheGet(jid) {
   const n = normJid(jid);
   if (!n) return '';
   try {
-    return global.__shadowLidCache?.get(n.toLowerCase()) || global.__shadowLidCache?.get(n) || '';
+    return global.__jennieLidCache?.get(n.toLowerCase()) || global.__jennieLidCache?.get(n) || '';
   } catch {
     return '';
   }
