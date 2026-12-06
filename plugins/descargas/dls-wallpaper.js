@@ -5,7 +5,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text?.trim()) {
     return m.reply(
       `୨ৎ Falta tu búsqueda.\n\nEjemplos:\n` +
-      `• ${usedPrefix}wp eminence in shadow\n` +
+      `• ${usedPrefix}wp eminence in jennie\n` +
       `• ${usedPrefix}wallpaper flores`
     );
   }
