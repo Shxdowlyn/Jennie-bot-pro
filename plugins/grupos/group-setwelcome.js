@@ -1,0 +1,245 @@
+
+const handler = async (m, { conn, text, command, usedPrefix, isAdmin, isOwner, chat: handlerChat }) => {
+  try {
+    if (!m.isGroup) {
+      return await m.reply(`୨ৎ *Este comando solo funciona en grupos.*\n\nUsa este comando dentro del grupo donde quieres personalizar el mensaje.`)
+    }
+
+    const isGroupAdmin = isAdmin || isOwner
+    if (!isGroupAdmin) {
+      return await m.reply(`୨ৎ *Solo administradores* pueden configurar la bienvenida/despedida.\n\n> Pide a un admin que ejecute: *${usedPrefix}${command} <texto>*`)
+    }
+
+    if (!global.db) {
+      return await m.reply(`୨ৎ Error interno: base de datos no inicializada. Intenta de nuevo en unos segundos.`)
+    }
+    if (global.db.data == null) {
+      try { await global.loadDatabase() } catch {}
+    }
+    if (!global.db.data) global.db.data = {}
+    if (!global.db.data.chats || typeof global.db.data.chats !== 'object') {
+      global.db.data.chats = {}
+    }
+
+    const groupId = m.chat
+    let chat = handlerChat && typeof handlerChat === 'object' ? handlerChat : global.db.data.chats[groupId]
+
+    if (!chat || typeof chat !== 'object') {
+      chat = {}
+    }
+
+    if (!global.db.data.chats[groupId] || typeof global.db.data.chats[groupId] !== 'object') {
+      global.db.data.chats[groupId] = chat
+    } else {
+      if (global.db.data.chats[groupId] !== chat) {
+        Object.assign(global.db.data.chats[groupId], chat)
+        chat = global.db.data.chats[groupId]
+      }
+    }
+
+    if (typeof chat.welcome === 'undefined') chat.welcome = true
+    if (typeof chat.sWelcome === 'undefined') chat.sWelcome = ''
+    if (typeof chat.sBienvenida === 'undefined') chat.sBienvenida = ''
+    if (typeof chat.sBye === 'undefined') chat.sBye = ''
+    if (typeof chat.sGoodbye === 'undefined') chat.sGoodbye = ''
+    if (typeof chat.sDespedida === 'undefined') chat.sDespedida = ''
+
+    const getGroupName = async () => {
+      try {
+        if (m.isGroup) {
+          const meta = await conn.groupMetadata(groupId).catch(() => null)
+          return meta?.subject || 'este grupo'
+        }
+      } catch {}
+      return 'este grupo'
+    }
+
+    const saveDB = async () => {
+      let saved = false
+      let lastError = null
+      try {
+        if (global.db?.write && typeof global.db.write === 'function') {
+          await global.db.write()
+          saved = true
+        }
+      } catch (e) { lastError = e }
+      try {
+        if (!saved && typeof global.db?.save === 'function') {
+          const r = global.db.save()
+          if (r instanceof Promise) await r
+          await new Promise(res => setTimeout(res, 800))
+          saved = true
+        }
+      } catch (e) { lastError = e }
+
+      if (!saved && lastError) console.error('[setwelcome] Error guardando DB:', lastError)
+      return saved
+    }
+
+    let rawText = (typeof text === 'string' ? text : '')
+    if (!rawText || !rawText.trim()) {
+      try {
+        const prefix = usedPrefix || ''
+        const cmdLen = (prefix + command).length
+        const full = (m.text || '').trim()
+        if (full.toLowerCase().startsWith((prefix + command).toLowerCase())) {
+          rawText = full.slice(cmdLen).trim()
+        }
+      } catch {}
+    }
+    const cleanText = (rawText || '').trim()
+
+    const groupName = await getGroupName()
+
+    switch (command) {
+      case 'setwelcome':
+      case 'setbienvenida': {
+        if (!cleanText) {
+          const actual = chat.sWelcome || chat.sBienvenida || 'Por defecto (¡Bienvenido/a a JENNIE\'S WORLD! Que disfrutes tu estancia.)'
+          return await m.reply(
+            `୨ৎ *Configuración de bienvenida — ${groupName}*\n\n` +
+            `♡ *Grupo:* ${groupId}\n` +
+            `♡ *Mensaje actual (solo este grupo):*\n> ${actual}\n\n` +
+            `Escribe el nuevo mensaje de *bienvenida* para *este grupo únicamente*.\n\n` +
+            `*Variables disponibles:*\n` +
+            `• *{usuario}* ➜ Menciona al nuevo usuario\n` +
+            `• *{grupo}* ➜ Nombre del grupo\n` +
+            `• *{desc}* ➜ Descripción del grupo\n` +
+            `• *{miembros}* ➜ Cantidad de miembros\n` +
+            `• *{fecha}* ➜ Fecha actual\n\n` +
+            `*Ejemplo:*\n` +
+            `> ${usedPrefix + command} ¡Bienvenido {usuario} a {grupo}! Somos {miembros} miembros.\n\n` +
+            `♡ _Este mensaje solo se guardará en *${groupName}* y no afectará a otros grupos._`
+          )
+        }
+
+        if (cleanText.length > 1000) {
+          return await m.reply(`୨ৎ El mensaje es demasiado largo (máx. 1000 caracteres). Actualmente: ${cleanText.length}`)
+        }
+
+        const newMsg = cleanText
+        chat.sWelcome = newMsg
+        chat.sBienvenida = newMsg
+        chat.welcome = true
+        global.db.data.chats[groupId] = chat
+
+        const saved = await saveDB()
+
+        const verify = global.db.data.chats[groupId]?.sWelcome
+        if (verify !== newMsg) {
+          console.warn('[setwelcome] Verificación falló, reintentando asignar...')
+          global.db.data.chats[groupId].sWelcome = newMsg
+          global.db.data.chats[groupId].sBienvenida = newMsg
+          await saveDB().catch(() => {})
+        }
+
+        await m.reply(
+          `♡ *Mensaje de bienvenida establecido con éxito*\n\n` +
+          `• *Grupo:* *${groupName}*\n` +
+          `• *ID:* \`${groupId}\`\n` +
+          `• *Nuevo mensaje (solo este grupo):*\n> ${newMsg}\n\n` +
+          `୨ৎ _Guardado exclusivamente en este grupo. Otros grupos mantienen su propio mensaje._\n\n` +
+          `Prueba con: *${usedPrefix}welcome* o *${usedPrefix}bienvenida*`
+        )
+        break
+      }
+
+      case 'setgoodbye':
+      case 'setbye':
+      case 'setdespedida': {
+        if (!cleanText) {
+          const actual = chat.sBye || chat.sGoodbye || chat.sDespedida || 'Por defecto (Se ha despedido. ¡Le deseamos lo mejor en su camino!)'
+          return await m.reply(
+            `୨ৎ *Configuración de despedida — ${groupName}*\n\n` +
+            `♡ *Grupo:* ${groupId}\n` +
+            `♡ *Mensaje actual (solo este grupo):*\n> ${actual}\n\n` +
+            `Escribe el nuevo mensaje de *despedida* para *este grupo únicamente*.\n\n` +
+            `*Variables disponibles:*\n` +
+            `• *{usuario}* ➜ Nombre/mención del usuario\n` +
+            `• *{grupo}* ➜ Nombre del grupo\n` +
+            `• *{desc}* ➜ Descripción del grupo\n` +
+            `• *{miembros}* ➜ Cantidad de miembros restantes\n` +
+            `• *{fecha}* ➜ Fecha actual\n\n` +
+            `*Ejemplo:*\n` +
+            `> ${usedPrefix + command} Adiós {usuario}. ¡Gracias por formar parte de {grupo}!\n\n` +
+            `♡ _Este mensaje solo se guardará en *${groupName}* y no afectará a otros grupos._`
+          )
+        }
+
+        if (cleanText.length > 1000) {
+          return await m.reply(`୨ৎ El mensaje es demasiado largo (máx. 1000 caracteres). Actualmente: ${cleanText.length}`)
+        }
+
+        const newMsg = cleanText
+        chat.sBye = newMsg
+        chat.sGoodbye = newMsg
+        chat.sDespedida = newMsg
+        chat.welcome = true
+        global.db.data.chats[groupId] = chat
+
+        const saved = await saveDB()
+        const verify = global.db.data.chats[groupId]?.sBye
+        if (verify !== newMsg) {
+          console.warn('[setgoodbye] Verificación falló, reintentando...')
+          global.db.data.chats[groupId].sBye = newMsg
+          global.db.data.chats[groupId].sGoodbye = newMsg
+          global.db.data.chats[groupId].sDespedida = newMsg
+          await saveDB().catch(() => {})
+        }
+
+        await m.reply(
+          `♡ *Mensaje de despedida establecido con éxito*\n\n` +
+          `• *Grupo:* *${groupName}*\n` +
+          `• *ID:* \`${groupId}\`\n` +
+          `• *Nuevo mensaje (solo este grupo):*\n> ${newMsg}\n\n` +
+          `୨ৎ _Guardado exclusivamente en este grupo. Otros grupos mantienen su propio mensaje._\n\n` +
+          `Prueba con: *${usedPrefix}goodbye* o *${usedPrefix}bye*`
+        )
+        break
+      }
+
+      case 'delwelcome':
+      case 'resetwelcome': {
+        chat.sWelcome = ''
+        chat.sBienvenida = ''
+        global.db.data.chats[groupId] = chat
+        await saveDB()
+        await m.reply(`୨ৎ *Mensaje de bienvenida restablecido* en *${groupName}*.\n\nAhora se usará el mensaje por defecto.\n> _Solo este grupo fue afectado._`)
+        break
+      }
+
+      case 'delgoodbye':
+      case 'delbye':
+      case 'resetgoodbye':
+      case 'resetbye': {
+        chat.sBye = ''
+        chat.sGoodbye = ''
+        chat.sDespedida = ''
+        global.db.data.chats[groupId] = chat
+        await saveDB()
+        await m.reply(`୨ৎ *Mensaje de despedida restablecido* en *${groupName}*.\n\nAhora se usará el mensaje por defecto.\n> _Solo este grupo fue afectado._`)
+        break
+      }
+
+      default:
+        return await m.reply(`୨ৎ Comando no reconocido: ${command}`)
+    }
+  } catch (e) {
+    console.error('[group-setwelcome] Error:', e)
+    try { await m.reply(`୨ৎ Error al configurar: ${e?.message || e}`) } catch {}
+  }
+}
+
+handler.help = ['setwelcome <texto>', 'setbienvenida <texto>', 'setgoodbye <texto>', 'setbye <texto>', 'setdespedida <texto>', 'delwelcome', 'delgoodbye']
+handler.tags = ['grupos']
+handler.command = [
+  'setwelcome', 'setbienvenida',
+  'setgoodbye', 'setbye', 'setdespedida',
+  'delwelcome', 'delgoodbye', 'delbye',
+  'resetwelcome', 'resetgoodbye', 'resetbye'
+]
+handler.group = true
+handler.admin = true
+handler.botAdmin = false
+
+export default handler
