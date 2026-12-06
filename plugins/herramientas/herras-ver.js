@@ -1,4 +1,4 @@
-.import crypto from 'crypto'
+import crypto from 'crypto'
 import { downloadContentFromMessage, downloadMediaMessage, getMediaKeys } from '@whiskeysockets/baileys'
 
 const ANDROID_USER_AGENT = 'WhatsApp/2.24.24.78 A'
