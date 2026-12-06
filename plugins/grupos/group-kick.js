@@ -91,7 +91,7 @@ var handler = async (m, { conn, participants, usedPrefix, command, text }) => {
           if (pNum === userNum) return true
           if (pNum.length >= 10 && userNum.length >= 10 && pNum.slice(-10) === last10User) return true
         }
-        const mapped = global.__shadowLidCache?.get(jid)
+        const mapped = global.__jennieLidCache?.get(jid)
         if (mapped && (mapped === user || clean(mapped) === userNum)) return true
       }
       return false
