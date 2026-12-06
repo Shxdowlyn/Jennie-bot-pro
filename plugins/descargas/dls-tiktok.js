@@ -231,7 +231,7 @@ var handler = async (m, { conn, args, usedPrefix, command }) => {
     }
 
     if (tiktokData.video) {
-      const standardCaption = `୨ৎ *DESCARGA COMPLETADA*\n\n${shadowInfo}\n\n♡ *JENNIE'S WORLD*`
+      const standardCaption = `୨ৎ *DESCARGA COMPLETADA*\n\n${jennieInfo}\n\n♡ *JENNIE'S WORLD*`
 
       const videoBuffer = await downloadVideoBuffer(tiktokData.video)
 
