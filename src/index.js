@@ -233,44 +233,75 @@ global._pairingCodePromise = null
 global._pairingRequested = false
 }
 
+
 async function requestPairingCodeOnce() {
-if (global._pairingCodePromise) return global._pairingCodePromise
-global._pairingCodePromise = (async () => {
-global._pairingRequestStarted = true
-global._pairingRequested = true
-console.log(chalk.cyanBright(`\n📱 Solicitando código de vinculación para +${global._pairingNumber}...`))
-for (let attempt = 0; attempt < 30; attempt++) {
-try {
- if (state.creds.registered || global.conn?.user?.id || global._pairingCodeIssued) return
-let codeBot = await global.conn.requestPairingCode(global._pairingNumber)
-codeBot = codeBot?.match(/.{1,4}/g)?.join("-") || codeBot
-global._pairingCodeIssued = true
- console.log('\n' + boxen(
-   chalk.magentaBright.bold('  CÓDIGO DE VINCULACIÓN \n\n') +
-   chalk.white('  Ingresa este código en WhatsApp:\n\n') +
-   chalk.bgMagenta.white.bold(`       ${codeBot}       `) +
-     chalk.gray('\n\n  Si WhatsApp cierra el canal, se generará otro código.'),
-   {
-     padding: { top: 0, bottom: 1, left: 2, right: 3 },
-     margin: { left: 2, right: 2 },
-     borderStyle: 'double',
-     borderColor: 'magenta',
-     title: chalk.magenta.bold(' ᰍㅤLynnieㅤ𐙚'),
-     titleAlignment: 'center',
-   }
- ) + '\n')
-return
-} catch (e) {
-if (attempt === 29) {
-console.log(chalk.bold.redBright(`\n⚠︎ WhatsApp no pudo entregar el código: ${e.message}`))
-return
+  if (global._pairingCodePromise) return global._pairingCodePromise
+
+  global._pairingCodePromise = (async () => {
+    global._pairingRequestStarted = true
+    global._pairingRequested = true
+
+    const socket = global.conn
+
+    try {
+      if (
+        !socket ||
+        state.creds.registered ||
+        socket.user?.id ||
+        global._pairingCodeIssued
+      ) return
+
+      console.log(chalk.cyanBright(
+        `\n📱 Solicitando código de vinculación para +${global._pairingNumber}...`
+      ))
+
+      await delay(1500)
+
+      if (
+        socket !== global.conn ||
+        socket.ws?.readyState !== 1 ||
+        state.creds.registered ||
+        socket.user?.id
+      ) return
+
+      const code = await socket.requestPairingCode(global._pairingNumber)
+
+      if (!code) throw new Error('WhatsApp no devolvió un código.')
+
+      if (socket !== global.conn) return
+
+      global._pairingCodeIssued = true
+
+      const formattedCode = code.match(/.{1,4}/g)?.join('-') || code
+
+      console.log('\n' + boxen(
+        chalk.magentaBright.bold('  CÓDIGO DE VINCULACIÓN \n\n') +
+        chalk.white('  Ingresa este código en WhatsApp:\n\n') +
+        chalk.bgMagenta.white.bold(`       ${formattedCode}       `),
+        {
+          padding: { top: 0, bottom: 1, left: 2, right: 3 },
+          margin: { left: 2, right: 2 },
+          borderStyle: 'double',
+          borderColor: 'magenta',
+          title: chalk.magenta.bold(' ᰍㅤLynnieㅤ𐙚'),
+          titleAlignment: 'center',
+        }
+      ) + '\n')
+
+    } catch (error) {
+      console.log(chalk.redBright(
+        `\n⚠︎ No se pudo solicitar el código: ${error.message}`
+      ))
+    }
+  })()
+
+  try {
+    return await global._pairingCodePromise
+  } finally {
+    global._pairingCodePromise = null
+  }
 }
-await delay(2000)
-}
-}
-})()
-return global._pairingCodePromise
-}
+
 
 async function requestPairingCodeWhenSocketIsReady() {
  for (let attempt = 0; attempt < 150; attempt++) {
