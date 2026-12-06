@@ -71,9 +71,10 @@ mediaKey = Buffer.from(mediaKey)
 }
 
 const host = media.url ? new URL(media.url).host : 'mmg.whatsapp.net'
+
 const downloadUrl = media.directPath
-? https://${host}${media.directPath}
-: media.url
+  ? `https://${host}${media.directPath}`
+  : media.url
 
 if (!downloadUrl) return null
 
