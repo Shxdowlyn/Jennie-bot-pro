@@ -267,7 +267,7 @@ var handler = async (m, { conn, args, usedPrefix, command }) => {
       const images = tiktokData.images.slice(0, 10)
       for (let i = 0; i < images.length; i++) {
         const caption = i === 0
-          ? `୨ৎ *DESCARGA DE IMÁGENES COMPLETADA*\n\n${shadowInfo}\n\n♡ Foto [${i + 1}/${images.length}]`
+          ? `୨ৎ *DESCARGA DE IMÁGENES COMPLETADA*\n\n${jennieInfo}\n\n♡ Foto [${i + 1}/${images.length}]`
           : `♡ Foto [${i + 1}/${images.length}]`
         await conn.sendMessage(m.chat, { image: { url: images[i] }, caption }, { quoted: m })
       }
