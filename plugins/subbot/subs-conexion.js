@@ -477,7 +477,10 @@ export async function MichiJadiBot(options) {
         (await resolveSenderToPhone(m?.sender, m, conn)) ||
         (await resolveSenderToPhone(m?.key?.participant, m, conn)) ||
         (await resolveSenderToPhone(m?.participant, m, conn))
-      if (!phoneNumber) throw new Error('No se pudo detectar el número del usuario para generar el código.')
+            if (!phoneNumber) throw new Error('No se pudo detectar el número del usuario para generar el código.')
+
+      await delay(1500)
+      if (sock.user || state.creds.registered) return false
 
       const secret = await sock.requestPairingCode(phoneNumber)
       const formattedSecret = secret.match(/.{1,4}/g)?.join('-') || secret
