@@ -35,7 +35,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) return m.reply(`୨ৎ Formato incorrecto. Usa:\n${usedPrefix + command} id_del_canal | nombre o enlace de la música`)
 
   const parts = text.split('|')
-  if (parts.length < 2) return m.reply(`♡ Separa el destino y la música usando '|'. Ejemplo:\n${usedPrefix + command} 120363300000000000@newsletter | Eminence in Shadow Theme`)
+  if (parts.length < 2) return m.reply(`♡ Separa el destino y la música usando '|'. Ejemplo:\n${usedPrefix + command} 120363413502635405@newsletter | Eminence in jennie Theme`)
 
   const channelId = parts[0].trim()
   const searchQuery = parts.slice(1).join('|').trim()
