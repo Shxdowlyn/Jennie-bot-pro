@@ -201,9 +201,9 @@ const contextQuoted = m.msg?.contextInfo?.quotedMessage || m.message?.extendedTe
 
 if (!quoted && !contextQuoted && !m.message?.viewOnceMessage && !m.message?.viewOnceMessageV2) {
 return conn.reply(
-m.chat,
-> Por favor, responde a un mensaje de una sola vez (ViewOnce) para ver su contenido.,
-m
+  m.chat,
+  '> Por favor, responde a un mensaje de una sola vez (ViewOnce) para ver su contenido.',
+  m
 )
 }
 
