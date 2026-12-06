@@ -54,7 +54,7 @@ const getActiveBots = (currentConn) => {
       sock.authState?.creds?.account?.lid,
       sock.creds?.me?.lid
     ]
-    const lidCache = global.__shadowLidCache || (global.__shadowLidCache = new Map())
+    const lidCache = global.__jennieLidCache || (global.__jennieLidCache = new Map())
     for (const rawL of lidCandidates) {
       if (rawL && typeof rawL === 'string') {
         const cleanLid = normalizeJid(rawL, sock)
