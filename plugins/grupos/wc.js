@@ -173,7 +173,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         participants: '0@s.whatsapp.net',
         remoteJid: 'status@broadcast',
         fromMe: false,
-        id: 'ShadowGardenCatalog'
+        id: 'JenniesWorldCatalog'
       },
       message: {
         productMessage: {
@@ -186,7 +186,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
             description: !isGoodbye ? 'Una nueva integrante se une al grupo' : 'Una integrante se despide del grupo',
             currencyCode: 'USD',
             priceAmount1000: '0',
-            retailerId: 'ShadowGarden',
+            retailerId: 'JENNIES_WORLD',
             productImageCount: 1
           },
           businessOwnerJid: ownerJid
@@ -205,7 +205,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
           currencyCode: 'USD',
           priceAmount1000: '0',
           retailerId: '1677',
-          url: 'https://github.com/yosue891/SHADOW-BOT-MD',
+          url: 'https://github.com/Shxdowlyn/Jennie-bot-pro',
           productImageCount: 1
         },
         businessOwnerJid: ownerJid,
