@@ -207,7 +207,7 @@ Bienvenido a *JENNIE'S WORLD* ୨ৎ
           }
         ],
         messageParamsJson:
-          '{"limited_time_offer":{"text":"୨ৎ Menú List","url":"https://github.com/","copy_code":"JENNIES WORLD","expiration_time":1754613436864329},"bottom_sheet":{"in_thread_buttons_limit":2,"divider_indices":[1,2,3,4,5,999],"list_title":"Select Menu","button_title":"⊱✿ MENU LIST ✿⊰"},"tap_target_configuration":{"title":"JENNIE'S WORLD","description":"Bienvenido","canonical_url":"https://github.com/","domain":"github.com","button_index":0}}'
+          '{"limited_time_offer":{"text":"୨ৎ Menú List","url":"https://github.com/","copy_code":"JENNIES WORLD","expiration_time":1754613436864329},"bottom_sheet":{"in_thread_buttons_limit":2,"divider_indices":[1,2,3,4,5,999],"list_title":"Select Menu","button_title":"⊱✿ MENU LIST ✿⊰"},"tap_target_configuration":{"title":"JENNIE\\'S WORLD","description":"Bienvenido","canonical_url":"https://github.com/","domain":"github.com","button_index":0}}'
       },
       contextInfo: {
         mentionedJid: [m.sender],
