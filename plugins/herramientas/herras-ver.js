@@ -288,9 +288,9 @@ await m.react?.('✔️').catch(() => null)
 console.error('[HERRAS-VER ERROR]:', e)
 await m.react?.('✖️').catch(() => null)
 conn.reply(
-m.chat,
-⚠︎ Se ha producido un problema.\n> Usa *${usedPrefix}report* para informarlo.\n\n${e.message || e},
-m
+  m.chat,
+  `⚠︎ Se ha producido un problema.\n> Usa *${usedPrefix}report* para informarlo.\n\n${e.message || e}`,
+  m
 )
 }
 }
