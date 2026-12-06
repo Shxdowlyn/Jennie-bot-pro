@@ -148,7 +148,7 @@ let handler = async (m, { conn, args }) => {
   if (opt === 'details') {
     try {
       const detailText =
-        '୨ৎ _JENNIE\\'S WORLD • STICKERS_ 𐙚\n\n' +
+        "୨ৎ _JENNIE'S WORLD • STICKERS_ 𐙚\n\n" +
         'Personaliza tus stickers con los estilos disponibles:\n\n' +
         Object.keys(styles).map(k => '🎀 *s ' + k + '* — ' + styles[k]).join('\n')
 
