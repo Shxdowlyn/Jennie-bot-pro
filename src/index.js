@@ -114,6 +114,8 @@ finally { global.db._readPromise = null }
 }
 await loadDatabase()
 
+// La autenticación principal se administra exclusivamente mediante SQLite.
+// No eliminar carpetas ni credenciales durante el inicio.
 const sessionCredsPath = join(global.sessions, 'creds.json')
 if (existsSync(sessionCredsPath)) {
 try {
