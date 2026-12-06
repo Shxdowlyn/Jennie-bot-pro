@@ -145,7 +145,7 @@ var handler = async (m, { conn, participants, usedPrefix, command, text }) => {
       targetParticipant?.lid,
       user,
       userNum ? `${userNum}@s.whatsapp.net` : null,
-      global.__shadowLidCache?.get(user)
+      global.__jennieLidCache?.get(user)
     ].filter(Boolean)
 
     const candidatesToKick = [...new Set(rawCandidates.map(j => {
