@@ -234,15 +234,16 @@ global._pairingRequested = false
 }
 
 
+
 async function requestPairingCodeOnce() {
   if (global._pairingCodePromise) return global._pairingCodePromise
 
+  global._pairingRequestStarted = true
+  global._pairingRequested = true
+
+  const socket = global.conn
+
   global._pairingCodePromise = (async () => {
-    global._pairingRequestStarted = true
-    global._pairingRequested = true
-
-    const socket = global.conn
-
     try {
       if (
         !socket ||
@@ -257,16 +258,21 @@ async function requestPairingCodeOnce() {
 
       await delay(1500)
 
+      const ws = socket.ws
+      const socketIsOpen = ws?.isOpen === true || ws?.readyState === 1
+
       if (
         socket !== global.conn ||
-        socket.ws?.readyState !== 1 ||
+        !socketIsOpen ||
         state.creds.registered ||
         socket.user?.id
       ) return
 
       const code = await socket.requestPairingCode(global._pairingNumber)
 
-      if (!code) throw new Error('WhatsApp no devolvió un código.')
+      if (!code) {
+        throw new Error('WhatsApp no devolvió un código.')
+      }
 
       if (socket !== global.conn) return
 
