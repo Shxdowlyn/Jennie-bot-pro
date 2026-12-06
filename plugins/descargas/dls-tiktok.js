@@ -225,7 +225,7 @@ var handler = async (m, { conn, args, usedPrefix, command }) => {
       )
     }
 
-    let shadowInfo = `୨ৎ Contenido descargado:\n> ${tiktokData.title || 'Sin título'}`
+    let jennieInfo = `୨ৎ Contenido descargado:\n> ${tiktokData.title || 'Sin título'}`
     if (tiktokData.author && tiktokData.author !== 'TikTok User') {
       jennieInfo += `\n♡ Autor: ${tiktokData.author}`
     }
