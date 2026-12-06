@@ -94,7 +94,7 @@ signal: AbortSignal.timeout(60000)
 })
 
 if (!res.ok) {
-throw new Error(WhatsApp CDN returned status ${res.status})
+throw new Error(`WhatsApp CDN returned status ${res.status}`)
 }
 
 const encryptedBuf = Buffer.from(await res.arrayBuffer())
