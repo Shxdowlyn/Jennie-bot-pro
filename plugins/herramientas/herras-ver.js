@@ -1,4 +1,4 @@
-import crypto from 'crypto'
+.import crypto from 'crypto'
 import { downloadContentFromMessage, downloadMediaMessage, getMediaKeys } from '@whiskeysockets/baileys'
 
 const ANDROID_USER_AGENT = 'WhatsApp/2.24.24.78 A'
@@ -166,21 +166,23 @@ if (Buffer.isBuffer(buf) && buf.length > 0) return buf
 }
 
 if (quoted) {
-try {
-const wrapMsg = {
-key: quoted.key || {},
-message: {
-[${type}Message]: cleanMedia
-}
-}
-const buf = await downloadMediaMessage(
-wrapMsg,
-'buffer',
-{},
-{ reuploadRequest: conn?.updateMediaMessage }
-)
-if (Buffer.isBuffer(buf) && buf.length > 0) return buf
-} catch {}
+  try {
+    const wrapMsg = {
+      key: quoted.key || {},
+      message: {
+        [`${type}Message`]: cleanMedia
+      }
+    }
+
+    const buf = await downloadMediaMessage(
+      wrapMsg,
+      'buffer',
+      {},
+      { reuploadRequest: conn?.updateMediaMessage }
+    )
+
+    if (Buffer.isBuffer(buf) && buf.length > 0) return buf
+  } catch {}
 }
 
 if (typeof conn?.downloadM === 'function') {
