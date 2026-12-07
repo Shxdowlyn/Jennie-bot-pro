@@ -475,11 +475,7 @@ const {connection, lastDisconnect, isNewLogin, qr} = update
 global.stopped = connection
 if (isNewLogin) conn.isInit = true
 if (global.db.data == null) loadDatabase()
-if (qr && !state.creds.registered && (opcion === '2' || methodCode) && global._pairingNumber && !global._pairingCodeIssued && !global._pairingRequestStarted) {
-  void requestPairingCodeWhenSocketIsReady().catch(error => {
-    console.log(chalk.redBright(`\n⚠︎ No se pudo solicitar el código: ${error.message}`))
-  })
-}
+
 if (qr && !state.creds.registered && (opcion == '1' || methodCodeQR)) {
 console.log(chalk.green.bold(`\n୨ৎ  Escanea este código QR con WhatsApp:\n`))
 try {
