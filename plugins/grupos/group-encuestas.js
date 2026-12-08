@@ -21,7 +21,7 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
 
 handler.help = ['encuesta <opción1|opción2|...>']
 handler.tags = ['grupos']
-handler.command = ['poll', 'encuesta', 'shadowpoll']
+handler.command = ['poll', 'encuesta', 'jenniepoll']
 handler.group = true
 
 export default handler
