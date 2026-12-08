@@ -16,7 +16,7 @@ let handler = async (m, { conn, usedPrefix }) => {
     let nombre = await conn.getName(m.sender)
     let limite = user.limit || 0
     let totalreg = Object.keys(global.db.data.users).length
-    let groupsCount = Object.values(conn.chats).filter(v => v.id?.endsWith('@g.us')).length
+    let groupsCount = Object.values(conn.chats || {}).filter(v => v.id && v.id.endsWith('@g.us')).length
     let muptime = clockString(process.uptime() * 1000)
 
     let infoUser = `
