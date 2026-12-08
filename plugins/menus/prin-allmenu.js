@@ -11,7 +11,7 @@ const botname = global.botname || "JENNIE'S WORLD"
 const dev = global.dev || "Jennie's World"
 
 const banners = [
-  "https://u.pone.rs/jsdvjbfl.mp4",
+  "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/1e815b495dd39d6317db3783b5dd31e457f1a65c/im%C3%A1genes/JENNIE%20-%20Seoul%20City%20(Official%20Video)(M4A_128K).m4a",
   "https://u.pone.rs/uehppizl.mp4",
   "https://u.pone.rs/vazblnca.mp4"
 ]
