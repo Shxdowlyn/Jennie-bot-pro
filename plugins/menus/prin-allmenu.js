@@ -25,7 +25,7 @@ function getNextBanner() {
   return availableBanners.shift()
 }
 
-const allMenuAudio = "https://u.pone.rs/qjqxnhln.m4a"
+const allMenuAudio = "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Power%20Trip%20%28from%20GTAVI_%20The%20Album%29%28M4A_128K%29.m4a"
 
 const channelRD = global.channelRD || {
   id: "120363413502635405@newsletter",
