@@ -174,12 +174,6 @@ let handler = async (m, { conn, usedPrefix }) => {
             rowId: `${usedPrefix}menufun`
           },
           {
-            title: "Menú Gacha",
-            description: "Obtención de personajes y waifus",
-            id: `${usedPrefix}menugacha`,
-            rowId: `${usedPrefix}menugacha`
-          },
-          {
             title: "Menú IA",
             description: "Jennie IA y ChatGPT",
             id: `${usedPrefix}menuia`,
@@ -190,12 +184,6 @@ let handler = async (m, { conn, usedPrefix }) => {
             description: "Herramientas y utilidades",
             id: `${usedPrefix}menuherramientas`,
             rowId: `${usedPrefix}menuherramientas`
-          },
-          {
-            title: "Menú Anime",
-            description: "Imágenes y comandos de anime",
-            id: `${usedPrefix}menuanime`,
-            rowId: `${usedPrefix}menuanime`
           }
         ]
       }
