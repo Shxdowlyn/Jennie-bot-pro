@@ -6,7 +6,7 @@ import { generateWAMessageFromContent } from '@whiskeysockets/baileys'
 
 async function sendCustomPedido(m, conn, texto) {
   try {
-    const img = 'https://files.catbox.moe/deo9r9.jpg'
+    const img = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/jenniecat.jpg'
     const res = await axios.get(img, { responseType: 'arraybuffer' })
     const imgBuffer = Buffer.from(res.data)
 
