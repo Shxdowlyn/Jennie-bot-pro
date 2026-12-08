@@ -1,10 +1,4 @@
-
 import os from 'os';
-
-const {
-  generateWAMessageFromContent,
-  proto
-} = (await import("@whiskeysockets/baileys"))["default"];
 
 let handler = async (m, { conn }) => {
   try {
@@ -65,11 +59,7 @@ let handler = async (m, { conn }) => {
 > Repositorio: ${link}`.trim();
 
     await conn.sendMessage(m.chat, {
-      document: Buffer.alloc(1),
-      fileName: "JENNIE'S WORLD",
-      mimetype: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      fileLength: '0',
-      pageCount: '1',
+      image: { url: banner },
       caption: message,
       contextInfo: {
         mentionedJid: [m.sender],
