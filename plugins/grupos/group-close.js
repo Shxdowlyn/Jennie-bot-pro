@@ -18,7 +18,7 @@ let handler = async (m, { conn, command, isAdmin, isGroupAdmins }) => {
   const thumb = await (await fetch(selectedImage)).buffer()
 
   const businessHeader = {
-    key: { participants: '0@s.whatsapp.net', fromMe: false, id: 'ShadowGroup' },
+    key: { participants: '0@s.whatsapp.net', fromMe: false, id: 'JennieGroup' },
     message: {
       locationMessage: {
         name: `୨ৎ ${action.toUpperCase()} — JENNIE'S WORLD`,
