@@ -186,7 +186,7 @@ const findTargetBot = async (activeBots, { text, args, m, quoted, currentConn, p
       }
 
       if (cand.endsWith('@lid')) {
-        const mapped = global.__shadowLidCache?.get?.(cand)
+        const mapped = global.__jennieLidCache?.get?.(cand)
         if (mapped) {
           const mapNum = extractNumber(mapped)
           const found = activeBots.find((b) => b.canonicalJid === mapped || b.jid === mapped || (mapNum && b.number === mapNum))
