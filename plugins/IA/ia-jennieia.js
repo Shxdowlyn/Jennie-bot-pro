@@ -366,7 +366,7 @@ const handler = async (m, { conn, args, text, isROwner, isOwner, usedPrefix, com
         const numero = String(args.join(' ') || '').match(/\d{9,15}/)?.[0]
         if (!numero) {
           await m.react?.('🤔')
-          return avisar('Me falta el número de teléfono con código de país. ୨ৎ\n\nEjemplo: `agrega 584241234567`')
+          return avisar('Me falta el número de teléfono con código de país. ୨ৎ\n\nEjemplo: `agrega 5493863402551`')
         }
         await manosALaObra(`୨ৎ Enviando la invitación para *+${numero}*…`, '📥')
         await conn.groupParticipantsUpdate(m.chat, [`${numero}@s.whatsapp.net`], 'add')
