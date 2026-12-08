@@ -63,7 +63,7 @@ let handler = async (m, { conn, usedPrefix }) => {
 *╰─────────────╯`.trim()
 
     let finalMenu = infoUser + '\n\n' + comandosOwner
-    let imagenUrl = 'https://u.pone.rs/skzjzpnl.jpg'
+    let imagenUrl = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Iconcolorjennie.jpg'
 
     let vcard = `BEGIN:VCARD
 VERSION:3.0
