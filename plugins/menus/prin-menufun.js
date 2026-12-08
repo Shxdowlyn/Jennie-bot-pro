@@ -36,34 +36,7 @@ let handler = async (m, { conn, usedPrefix }) => {
 
     let comandosOwner = `
 *╭──* ୨ৎ \`JUEGOS Y DIVERSIÓN\` ♡
-*│ ♡* .morder @tag
-*│ ♡* .8ball <pregunta>
-*│ ♡* .afk [razón]
-*│ ♡* .gay <@tag>
-*│ ♡* .lesbiana <@tag>
-*│ ♡* .pajero <@tag>
-*│ ♡* .pajera <@tag>
-*│ ♡* .puto <@tag>
-*│ ♡* .puta <@tag>
-*│ ♡* .manco <@tag>
-*│ ♡* .manca <@tag>
-*│ ♡* .rata <@tag>
-*│ ♡* .prostituta <@tag>
-*│ ♡* .prostituto <@tag>
-*│ ♡* .confesar <número mensaje>
-*│ ♡* .consejo
-*│ ♡* .esclavizar
-*│ ♡* .liberar
-*│ ♡* .esclavos
-*│ ♡* .formarpareja
-*│ ♡* .formarpareja5
-*│ ♡* .meme
-*│ ♡* .nombrejennie <texto>
-*│ ♡* .pedido <mensaje>|<cantidad>
-*│ ♡* .piropo
-*│ ♡* .jenniebug
-*│ ♡* .top <texto>
-*│ ♡* .formartrio @usuario1 @usuario2
+*│nop aún no hay
 *╰─────────────╯`.trim()
 
     let finalMenu = infoUser + '\n\n' + comandosOwner
