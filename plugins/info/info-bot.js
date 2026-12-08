@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 const LOCAL_AUDIO = path.join(__dirname, '..', '..', 'lib', 'jennie.m4a')
-const REMOTE_AUDIO = 'https://u.pone.rs/ckiugqld.m4a'
+const REMOTE_AUDIO = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Tuki%20tuki%20tuki%20tuki_%20tuki%20tuki%20tukita%20La%20mejor%20canci%C3%B3n%20para%20navidad%20%F0%9F%90%B1%F0%9F%94%A5%28M4A_128K%29.m4a'
 const REGEX_AUDIO = /^(?:¡|¿)?\s*hola(?:\s+(?:a\s+todos|grupo|familia|gente))?[\s!?.¿¡👋✨♡]*$/i
 
 let cachedAudio = null
