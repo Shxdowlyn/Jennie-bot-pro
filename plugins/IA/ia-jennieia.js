@@ -588,7 +588,7 @@ async function ejecutarComando({ m, conn, args, usedPrefix, nombre, extra, meta,
 
 handler.help = ['jennie']
 handler.tags = ['ia']
-handler.command = ['jennie', 'asistente', 'ayuda', 'jenniecheck']
+handler.command = ['jennieia','asistente', 'ayuda', 'jenniecheck']
 handler.rowner = true
 handler.register = false
 handler.limit = false
