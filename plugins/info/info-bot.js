@@ -26,7 +26,9 @@ async function getAudio() {
 const RESPUESTAS = new Map([
     ['bot', `୨ৎ ¡Hola! Soy Jennie, la asistente de JENNIE'S WORLD.\n\n♡ Estoy aquí para ayudarte.\n✧ Usa *!menu* para descubrir mis comandos.`],
     ['hola', '♡ ¡Holaaa! ¿Cómo estás?'],
+    ['Hola', '♡ ¡Holaaa!'],
     ['holi', '୨ৎ ¡Holi! Qué gusto verte por aquí.'],
+    ['Holi', '♡ ¿Cómo estás?'],
     ['buenos dias', '☀️ ¡Buenos días! Que tengas una linda jornada.'],
     ['buenas tardes', '🌷 ¡Buenas tardes! ¿Cómo va todo?'],
     ['buenas noches', '🌙 ¡Buenas noches! Que descanses.'],
