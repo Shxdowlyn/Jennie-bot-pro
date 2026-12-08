@@ -366,7 +366,7 @@ const handler = async (m, { conn, args, text, isROwner, isOwner, usedPrefix, com
         const numero = String(args.join(' ') || '').match(/\d{9,15}/)?.[0]
         if (!numero) {
           await m.react?.('🤔')
-          return avisar('Me falta el número de teléfono con código de país. ୨ৎ\n\nEjemplo: `agrega 5493863402551`')
+          return avisar('Me falta el número de teléfono con código de país. ୨ৎ\n\nEjemplo: `agrega 5493863447787`')
         }
         await manosALaObra(`୨ৎ Enviando la invitación para *+${numero}*…`, '📥')
         await conn.groupParticipantsUpdate(m.chat, [`${numero}@s.whatsapp.net`], 'add')
@@ -471,7 +471,7 @@ const handler = async (m, { conn, args, text, isROwner, isOwner, usedPrefix, com
           `• \`promueve a @usuario\` → le doy admin 🎉\n` +
           `• \`quítale el admin a @usuario\` → se lo quito 🔻\n` +
           `• \`devuélvele admin\` → se lo regreso 🔄\n` +
-          `• \`expulsa a @usuario\` · \`agrega 584241234567\` 🚪📥\n` +
+          `• \`expulsa a @usuario\` · \`agrega 5493863447787 🚪📥\n` +
           `• \`cambia el nombre del grupo a ...\` · \`cambia la descripción a ...\` ✏️📝\n` +
           `• \`cambia la foto del grupo\` (mándame la imagen) 🖼️\n` +
           `• \`abre el grupo\` · \`cierra el grupo\` 🔓🔒\n` +
