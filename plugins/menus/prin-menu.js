@@ -62,11 +62,11 @@ let handler = async (m, { conn, usedPrefix }) => {
     }
 
     if (!profilePic) {
-      profilePic = "https://i.ibb.co/3NfYh9k/default-avatar.png"
+      profilePic = "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Jennieiconondulada.jpg"
     }
 
     let botNameToShow = global.botname || meName
-    let bannerUrl = "https://u.pone.rs/qbqpzjyf.jpg"
+    let bannerUrl = "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Jennieiconvillera.jpg"
 
     const channelUrl = "https://whatsapp.com/channel/0029VbDnvbMGZNCn9QInkB24"
 
@@ -145,8 +145,8 @@ let handler = async (m, { conn, usedPrefix }) => {
         title: "♡ OWNER",
         rows: [
           {
-            title: "Menú Owner",
-            description: "Comandos exclusivos del creador",
+            title: "Menú Creador/a",
+            description: "Comandos exclusivos de la creadoraa",
             id: `${usedPrefix}menuowner`,
             rowId: `${usedPrefix}menuowner`
           }
