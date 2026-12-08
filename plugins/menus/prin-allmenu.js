@@ -12,8 +12,8 @@ const dev = global.dev || "Jennie's World"
 
 const banners = [
   "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/jennie%20vaquero.mp4",
-  "https://u.pone.rs/uehppizl.mp4",
-  "https://u.pone.rs/vazblnca.mp4"
+  "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Yennieconcierto.mp4",
+  "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Jenieconts.mp4"
 ]
 
 let availableBanners = []
