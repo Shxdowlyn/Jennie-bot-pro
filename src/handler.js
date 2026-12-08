@@ -823,7 +823,7 @@ export async function handler(chatUpdate) {
             user.commands = (user.commands || 0) + 1;
         } catch (err) {
             m.error = err;
-            console.error(err);
+            console.error('[ERROR COMPLETO DEL COMANDO]', err?.stack || err);
             try {
                 await this.reply(m.chat, `୨ৎ 💗 *[ 𝐉𝐄𝐍𝐍𝐈𝐄'𝐒 𝐖𝐎𝐑𝐋𝐃 ]*\n> No se pudo ejecutar *${usedPrefix}${command}*.\n> ♡ Detalle: ${err?.message || 'Error interno del sistema.'}`, m);
             } catch (replyError) {
