@@ -35,7 +35,6 @@ let handler = async (m, { conn, usedPrefix }) => {
     let comandosOwner = `
 *╭── ୨ৎ COMANDOS DEL OWNER*
 *│* .limpiar
-*│* .addowner <numero/@tag/responde>
 *│* .banuser <@tag>
 *│* .broadcastgroup
 *│* .bcgc
@@ -46,7 +45,6 @@ let handler = async (m, { conn, usedPrefix }) => {
 *│* .dsowner
 *│* .$
 *│* .update
-*│* .followchannel <link>
 *│* .getmeta
 *│* .getplugin <nombre>
 *│* .groups
