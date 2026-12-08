@@ -29,75 +29,7 @@ let handler = async (m, { conn }) => {
     {
       name: "cta_catalog",
       buttonParamsJson: JSON.stringify({
-        business_phone_number: sanitizePhone("584242773183")
-      })
-    },
-    {
-      name: "cta_call",
-      buttonParamsJson: JSON.stringify({
-        display_text: "call",
-        phone_number: sanitizePhone("58")
-      })
-    },
-    {
-      name: "cta_url",
-      buttonParamsJson: JSON.stringify({
-        display_text: "Vercel",
-        url: "https://vercel.com",
-        merchant_url: "https://vercel.com"
-      })
-    },
-    {
-      name: "cta_reminder",
-      buttonParamsJson: JSON.stringify({
-        display_text: "https://ifconfig.me"
-      })
-    },
-    {
-      name: "address_message",
-      buttonParamsJson: JSON.stringify({
-        display_text: "..."
-      })
-    },
-    {
-      name: "send_location",
-      buttonParamsJson: JSON.stringify({
-        display_text: "..."
-      })
-    },
-    {
-      name: "open_webview",
-      buttonParamsJson: JSON.stringify({
-        title: "API!",
-        link: {
-          in_app_webview: true,
-          url: "https://api-adonix.ultraplus.click"
-        }
-      })
-    },
-    {
-      name: "cta_cancel_reminder",
-      buttonParamsJson: JSON.stringify({
-        display_text: "..."
-      })
-    },
-    {
-      name: "mpm",
-      buttonParamsJson: JSON.stringify({
-        product_id: "8816262248471474"
-      })
-    },
-    {
-      name: "wa_payment_transaction_details",
-      buttonParamsJson: JSON.stringify({
-        transaction_id: "12345848"
-      })
-    },
-    {
-      name: "automated_greeting_message_view_catalog",
-      buttonParamsJson: JSON.stringify({
-        business_phone_number: sanitizePhone("62000"),
-        catalog_product_id: "12345"
+        business_phone_number: sanitizePhone("5493863447787")
       })
     }
   ]
