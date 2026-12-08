@@ -6,7 +6,7 @@ import fs from 'fs'
 import path from 'path'
 import { unstyleFancyText } from '../../lib/i18n.js'
 
-const BG_URL = 'https://u.pone.rs/gzstwqoi.jpg'
+const BG_URL = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Iconjennieyblack.jpg'
 
 let cachedImage = null
 let fetchPromise = null
