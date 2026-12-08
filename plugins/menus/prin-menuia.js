@@ -40,7 +40,7 @@ Bienvenido a JENNIE'S WORLD.
 *╰─────────────╯`.trim()
 
     let finalMenu = infoUser + '\n\n' + comandosAi
-    let imagen = 'https://u.pone.rs/gzstwqoi.jpg'
+    let imagen = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/icono%20jennieblue.jpg'
 
     let vcard = `BEGIN:VCARD
 VERSION:3.0
