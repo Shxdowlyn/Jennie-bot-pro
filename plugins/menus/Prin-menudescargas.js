@@ -42,7 +42,6 @@ Si encuentras algún error, por favor contacta al owner.
 
     let listaDescargas = `
 *╭──* ୨ৎ \`DESCARGAS\`
-*│ ♡* ${usedPrefix}anime <nombre>
 *│ ♡* ${usedPrefix}apk
 *│ ♡* ${usedPrefix}facebook
 *│ ♡* ${usedPrefix}fb
@@ -56,7 +55,6 @@ Si encuentras algún error, por favor contacta al owner.
 *│ ♡* ${usedPrefix}ytmp4doc
 *│ ♡* ${usedPrefix}spotify <nombre|url>
 *│ ♡* ${usedPrefix}tiktok
-*│ ♡* ${usedPrefix}wallpaper
 *╰─────────────╯*
 `.trim()
 
