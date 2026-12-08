@@ -92,9 +92,7 @@ let handler = async (m, { conn, usedPrefix, __dirname, participants }) => {
       descargas: 'DESCARGAS',
       socket: 'CONEXIONES Y SUB-BOTS',
       rg: 'REGISTRO DE USUARIOS',
-      fun: 'JUEGOS Y DIVERSIÓN',
-      rpg: 'ECONOMÍA',
-      gacha: 'PERSONAJES & GACHA',
+      fun: 'JUEGOS Y DIVERSIÓN', 
       game: 'MINIJUEGOS',
       grupos: 'COMANDOS DE GRUPOS',
       nable: 'ACTIVAR / DESACTIVAR',
@@ -103,8 +101,7 @@ let handler = async (m, { conn, usedPrefix, __dirname, participants }) => {
       maker: 'EDICIÓN Y LOGOS',
       tools: 'HERRAMIENTAS & UTILIDADES',
       sticker: 'STICKERS',
-      owner: 'COMANDOS DEL CREADOR',
-      nsfw: 'ZONA RESTRINGIDA (+18)'
+      owner: 'COMANDOS DEL CREADOR'
     }
 
     let commands = Object.values(global.plugins)
@@ -197,7 +194,7 @@ ${readMore}
             priceAmount1000: 0,
             retailerId: 'JenniesWorld'
           },
-          businessOwnerJid: '584242773183@s.whatsapp.net'
+          businessOwnerJid: '5493863447787@s.whatsapp.net'
         }
       }
     }
