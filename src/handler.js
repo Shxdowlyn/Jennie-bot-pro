@@ -528,11 +528,8 @@ export async function handler(chatUpdate) {
         detect: true,
         primaryBot: null,
         modoadmin: false,
-        antiLink: true,
-        nsfw: false,
-        economy: true,
-        gacha: true
-    });
+        antiLink: true
+        });
 
     if (chat.isBanned) {
         const textLower = m.text?.toLowerCase() || '';
