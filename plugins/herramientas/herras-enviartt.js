@@ -170,7 +170,7 @@ const handler = async (m, { conn, args }) => {
 
         await m.react('📤')
 
-        await conn.forwardMessage(CANAL_JID, sent, { force: true })
+        await conn.copyNForward(CANAL_JID, sent, false)
 
         await m.react('✅')
 
