@@ -12,7 +12,7 @@ const LOCAL_BG = path.join(__dirname, '..', '..', 'lib', 'welcome-bg.jpg')
 const LOCAL_AVATAR = path.join(__dirname, '..', '..', 'lib', 'catalogo.jpg')
 const LOCAL_WELCOME_AUDIO = path.join(__dirname, '..', '..', 'lib', 'welcome.m4a')
 const LOCAL_GOODBYE_AUDIO = path.join(__dirname, '..', '..', 'lib', 'goodbye.m4a')
-const AUDIO_WELCOME = 'https://u.pone.rs/cznldzjp.mp3'
+const AUDIO_WELCOME = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/JENNIE%20-%20Seoul%20City%20%28Official%20Video%29%28M4A_128K%29.m4a'
 const AUDIO_GOODBYE = 'https://u.pone.rs/yehaores.mp3'
 
 const recentWelcomeEvents = global.__recentWelcomeEvents || (global.__recentWelcomeEvents = new Map())
