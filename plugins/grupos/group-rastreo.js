@@ -1,4 +1,3 @@
-
 import { performance} from 'perf_hooks';
 
 const handler = async (m, { conn, text}) => {
@@ -49,13 +48,9 @@ const handler = async (m, { conn, text}) => {
   const neww = performance.now();
   const speed = (neww - old).toFixed(2);
 
-  const result = `୨ৎ *JENNIE'S WORLD* 𐙚
+  const result = `*𝙿𝙴𝚁𝚂𝙾𝙽𝙰 𝚁𝙰𝚂𝚃𝚁𝙴𝙰𝙳𝙰 𝙲𝙾𝙽 𝙴𝚇𝙸𝚃𝙾*\n* Tiempo de rastreo:* ${speed}ms
 
-*☠ 𝙿𝙴𝚁𝚂𝙾𝙽𝙰 𝚁𝙰𝚂𝚃𝚁𝙴𝙰𝙳𝙰 𝙲𝙾𝙽 𝙴𝚇𝙸𝚃𝙾 ☠*
-*⏳ Tiempo de rastreo:* ${speed}ms
-
-    𝙿𝙴𝚁𝚂𝙾𝙽𝙰 𝙳𝙾𝚇𝚇𝙴𝙰𝙳𝙰 𝙲𝙾𝙽 𝙴𝚇𝙸𝚃𝙾*
-*⏳ 𝙳𝙾𝚇𝚇𝙴𝙰𝙳𝙾 𝙴𝙽: ${speed} 𝚜𝚎𝚐𝚞𝚗𝚍𝚘𝚜!*
+    𝙿𝙴𝚁𝚂𝙾𝙽𝙰 𝙳𝙾𝚇𝚇𝙴𝙰𝙳𝙰 𝙲𝙾𝙽 𝙴𝚇𝙸𝚃𝙾*\n* 𝙳𝙾𝚇𝚇𝙴𝙰𝙳𝙾 𝙴𝙽: ${speed} 𝚜𝚎𝚐𝚞𝚗𝚍𝚘𝚜!*
 
 *𝚁𝙴𝚂𝚄𝙻𝚃𝙰𝙳𝙾𝚂 𝙾𝙱𝚃𝙴𝙽𝙸𝙳𝙾𝚂:*
 
