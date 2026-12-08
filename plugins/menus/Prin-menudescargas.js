@@ -61,7 +61,7 @@ Si encuentras algún error, por favor contacta al owner.
 `.trim()
 
     let finalMenu = infoUser + '\n\n' + listaDescargas
-    let imagenUrl = 'https://u.pone.rs/usrprfmm.jpg'
+    let imagenUrl = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Iconmanzanita.jpg'
 
     await m.react('୨ৎ')
 
