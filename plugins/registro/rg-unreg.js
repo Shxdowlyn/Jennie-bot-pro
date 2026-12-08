@@ -1,7 +1,10 @@
 
 let handlerUnreg = async (m, { conn }) => {
   const user = global.db.data.users[m.sender]
-  const pp = await conn.profilePictureUrl(m.sender, 'image').catch(() => 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/file_0000000059e0820e8a2b8f82b223ef0b.png')
+
+  const pp = await conn.profilePictureUrl(m.sender, 'image').catch(() =>
+    'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/file_0000000059e0820e8a2b8f82b223ef0b.png'
+  )
 
   if (!user.registered) {
     return m.reply('『୨ৎ⚠️』 No tienes ningún registro activo en JennieBot...')
@@ -9,20 +12,24 @@ let handlerUnreg = async (m, { conn }) => {
 
   await m.react('♡')
 
+  // Eliminar los datos del registro
   user.registered = false
   user.name = ''
   user.age = 0
 
-  await conn.sendMessage(m.chat, {
-    text: `『୨ৎ𐙚』 Tu registro ha sido anulado...\n\n♡ Tus datos han sido eliminados del registro de Jennie's World.`
-  }, { quoted: m })
+  // Enviar la imagen con el mensaje adjunto
+  await conn.sendMessage(
+    m.chat,
+    {
+      image: { url: pp },
+      caption: `『୨ৎ𐙚』 Tu registro ha sido anulado...
 
-  await conn.sendMessage(m.chat, {
-    document: { url: '' },
-    mimetype: 'application/pdf',
-    fileName: '୨ৎ Registro Anulado 𐙚',
-    caption: '『♡』 El registro ha sido eliminado correctamente...'
-  }, { quoted: m })
+♡ Tus datos han sido eliminados del registro de Jennie's World.
+
+『♡』 El registro ha sido eliminado correctamente...`
+    },
+    { quoted: m }
+  )
 }
 
 handlerUnreg.help = ['unreg']
