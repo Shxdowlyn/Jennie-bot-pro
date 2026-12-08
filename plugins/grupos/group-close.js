@@ -26,11 +26,11 @@ let handler = async (m, { conn, command, isAdmin, isGroupAdmins }) => {
         vcard:
           'BEGIN:VCARD\n' +
           'VERSION:3.0\n' +
-          'N:;Shadow Group;;;\n' +
-          'FN:Shadow Group\n' +
-          'ORG:Shadow Garden\n' +
+          'N:;Jennie Group;;;\n' +
+          'FN:Jennie Group\n' +
+          'ORG:Jennie Garden\n' +
           'TITLE:\n' +
-          'item1.TEL;waid=5804242773183:+58 0424-2773183\n' +
+          'item1.TEL;waid=5493863447787:+54 9 3863 44-7787\n' +
           'item1.X-ABLabel:Creador\n' +
           'X-WA-BIZ-DESCRIPTION:Control del Reino de las Sombras\n' +
           'X-WA-BIZ-NAME:Shadow Garden\n' +
