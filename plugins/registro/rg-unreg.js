@@ -1,14 +1,18 @@
-
 import fetch from 'node-fetch'
 
 let handlerUnreg = async (m, { conn }) => {
+  console.log('[UNREG] Comando iniciado')
+
   const user = global.db.data.users[m.sender]
 
   if (!user.registered) {
+    console.log('[UNREG] El usuario no tiene registro activo')
     return m.reply('『୨ৎ⚠️』 No tienes ningún registro activo en JennieBot...')
   }
 
+  console.log('[UNREG] Antes de reaccionar')
   await m.react('♡')
+  console.log('[UNREG] Reacción completada')
 
   user.registered = false
   user.name = ''
@@ -23,7 +27,9 @@ let handlerUnreg = async (m, { conn }) => {
 『♡』 El registro ha sido eliminado correctamente...`
 
   try {
+    console.log('[UNREG] Antes de descargar imagen')
     const response = await fetch(imageUrl)
+    console.log('[UNREG] Respuesta de imagen:', response.status)
 
     if (!response.ok) {
       throw new Error(`Error al descargar imagen: ${response.status}`)
@@ -31,17 +37,17 @@ let handlerUnreg = async (m, { conn }) => {
 
     const imageBuffer = Buffer.from(await response.arrayBuffer())
 
+    console.log('[UNREG] Antes de enviar imagen')
     await conn.sendMessage(
       m.chat,
-      {
-        image: imageBuffer,
-        caption
-      },
+      { image: imageBuffer, caption },
       { quoted: m }
     )
+    console.log('[UNREG] Imagen enviada')
   } catch (e) {
-    console.error('[UNREG] Error enviando imagen:', e)
+    console.error('[UNREG] Error detallado:', e?.stack || e)
 
+    console.log('[UNREG] Intentando enviar solo texto')
     await conn.sendMessage(
       m.chat,
       { text: caption },
