@@ -28,12 +28,12 @@ let handler = async (m, { conn, command, isAdmin, isGroupAdmins }) => {
           'VERSION:3.0\n' +
           'N:;Jennie Group;;;\n' +
           'FN:Jennie Group\n' +
-          'ORG:Jennie Garden\n' +
+          'ORG:Jennie World\n' +
           'TITLE:\n' +
           'item1.TEL;waid=5493863447787:+54 9 3863 44-7787\n' +
           'item1.X-ABLabel:Creador\n' +
-          'X-WA-BIZ-DESCRIPTION:Control del Reino de las Sombras\n' +
-          'X-WA-BIZ-NAME:Shadow Garden\n' +
+          'X-WA-BIZ-DESCRIPTION:Jennie loveee\n' +
+          'X-WA-BIZ-NAME:Jennie world\n' +
           'END:VCARD'
       }
     },
