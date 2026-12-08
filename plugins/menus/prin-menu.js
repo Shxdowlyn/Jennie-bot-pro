@@ -58,7 +58,7 @@ let handler = async (m, { conn, usedPrefix }) => {
     try {
       profilePic = await conn.profilePictureUrl(m.sender, "image")
     } catch {
-      profilePic = "https://i.ibb.co/3NfYh9k/default-avatar.png"
+      profilePic = "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Jennieboo.jpg"
     }
 
     if (!profilePic) {
