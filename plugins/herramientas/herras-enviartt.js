@@ -245,16 +245,11 @@ const handler = async (m, { conn, args }) => {
             '╭━━━〔 ✦ JENNIE WORLD ✦ 〕━━━╮\n' +
             '┃\n' +
             '┃  ' + (titulo || 'TikTok') + '\n' +
-            '┃\n' +
-            '┣━━━━━━━━━━━━━━━━━━━━\n' +
-            '┃  ❖ CREADOR: @' + autor + '\n' +
-            '┃  ❖ FUENTE: TikTok\n' +
             '┃  ❖ PUBLICADO POR: Jennie\n' +
             '┃\n' +
             '┣━━━━━━━━━━━━━━━━━━━━\n' +
             '┃       𝑱𝑬𝑵𝑵𝑰𝑬 𝑾𝑶𝑹𝑳𝑫\n' +
             '┃       OFFICIAL CHANNEL\n' +
-            '┃       ✦ EXCLUSIVE CONTENT ✦\n' +
             '╰━━━━━━━━━━━━━━━━━━━━╯'
 
         // 4. Enviar temporalmente al chat
