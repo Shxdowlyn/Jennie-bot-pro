@@ -2,7 +2,7 @@
 import fs from 'fs'
 import { generateWAMessageContent, generateWAMessageFromContent, proto } from '@whiskeysockets/baileys'
 
-const FALLBACK_ICON = 'https://raw.githubusercontent.com/Andresv27728/dtbs/main/shadow.jpg'
+const FALLBACK_ICON = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Iconcolorjennie.jpg'
 
 let handler = async (m, { conn, command, args, text }) => {
     const isGetGroupIdCommand = /^(idgp|gp)\b$/i.test(command)
