@@ -2,7 +2,10 @@
 import fetch from "node-fetch";
 
 let handler = async (m, { conn, usedPrefix, args, command }) => {
-  let text;
+
+ console.log("୨ৎ QUOZIO: el comando se está ejecutando");
+
+ let text;
 
   if (args.length >= 1) {
     text = args.join(" ");
