@@ -39,10 +39,6 @@ let handler = async (m, { conn, usedPrefix }) => {
 *│ ♡* .audivd
 *│ ♡* .comprimir
 *│ ♡* .get
-*│ ♡* .gitclone
-*│ ♡* .githubstalk
-*│ ♡* .ghstalk
-*│ ♡* .github
 *│ ♡* .𝖧𝖽
 *│ ♡* .ibtn
 *│ ♡* .imgbbjennie
