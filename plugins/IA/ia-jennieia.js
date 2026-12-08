@@ -471,7 +471,7 @@ const handler = async (m, { conn, args, text, isROwner, isOwner, usedPrefix, com
           `• \`promueve a @usuario\` → le doy admin 🎉\n` +
           `• \`quítale el admin a @usuario\` → se lo quito 🔻\n` +
           `• \`devuélvele admin\` → se lo regreso 🔄\n` +
-          `• \`expulsa a @usuario\` · \`agrega 5493863447787 🚪📥\n` +
+          `• \`expulsa a @usuario\` · \`agrega menciona el núm🚪📥\n` +
           `• \`cambia el nombre del grupo a ...\` · \`cambia la descripción a ...\` ✏️📝\n` +
           `• \`cambia la foto del grupo\` (mándame la imagen) 🖼️\n` +
           `• \`abre el grupo\` · \`cierra el grupo\` 🔓🔒\n` +
