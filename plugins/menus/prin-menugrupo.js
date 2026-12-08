@@ -98,7 +98,7 @@ let handler = async (m, { conn, usedPrefix }) => {
 *╰─────────────╯*`.trim()
 
     let finalMenu = infoUser + '\n\n' + comandosGrupo
-    let videoUrl = 'https://u.pone.rs/lmgkuuie.jpg'
+    let videoUrl = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Iconjennieflowedark.jpg'
 
     let vcard = `BEGIN:VCARD
 VERSION:3.0
