@@ -84,12 +84,7 @@ let handler = async (m, { conn, usedPrefix }) => {
 *│ ♡* .soloadmin
 *│ ♡* .reaction
 *│ ♡* .reaccion
-*│ ♡* .nsfw
-*│ ♡* .modohorny
 *│ ♡* .antispam
-*│ ♡* .jadibotmd
-*│ ♡* .modejadibot
-*│ ♡* .subbots
 *│ ♡* .detect
 *│ ♡* .avisos
 *│ ♡* .antilink
