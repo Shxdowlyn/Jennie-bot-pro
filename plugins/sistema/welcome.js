@@ -7,7 +7,7 @@ import { renderWelcomeCard, renderGoodbyeCard } from '../../lib/welcome-card.js'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const canalId = global.channelRD?.id || '120363403739366547@newsletter'
 const canalName = global.channelRD?.name || "JENNIE'S WORLD"
-const BACKGROUND = 'https://u.pone.rs/glqjtzaj.jpg'
+const BACKGROUND = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Jenniesad.jpg'
 const LOCAL_BG = path.join(__dirname, '..', '..', 'lib', 'welcome-bg.jpg')
 const LOCAL_AVATAR = path.join(__dirname, '..', '..', 'lib', 'catalogo.jpg')
 const LOCAL_WELCOME_AUDIO = path.join(__dirname, '..', '..', 'lib', 'welcome.m4a')
