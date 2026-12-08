@@ -1,4 +1,4 @@
-
+. 
 import fetch from 'node-fetch'
 import { prepareWAMessageMedia, generateWAMessageFromContent } from "@whiskeysockets/baileys"
 
@@ -71,7 +71,7 @@ let handler = async (m, { conn, usedPrefix }) => {
 *╰─────────────╯*`.trim()
 
     let finalMenu = infoUser + '\n\n' + comandosHerras
-    let imagen = 'https://u.pone.rs/qbqpzjyf.jpg'
+    let imagen = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Jeniemu%C3%B1ecared.jpg'
 
     await m.react('୨ৎ')
 
