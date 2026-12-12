@@ -41,7 +41,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         ['♡ Buscar en Pinterest', `${usedPrefix}pinterest ${text}`]
       ],
       null,
-      [['JENNIE\'S WORLD ୨ৎ', 'https://whatsapp.com/channel/0029VbArz9fAO7RGy2915k3O']],
+      [['JENNIE\'S WORLD ୨ৎ', 'https://whatsapp.com/channel/0029VbDnvbMGZNCn9QInkB24']],
       fkontak
     );
   } catch (e) {
