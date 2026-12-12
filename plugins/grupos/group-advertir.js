@@ -82,7 +82,7 @@ const handler = async (m, { conn, text, args, command, usedPrefix, participants,
 
   const userSender = global.db.data.users[m.sender];
   if (!userSender || !userSender.registered) {
-    const img = 'https://u.pone.rs/pnksaqyp.jpg';
+    const img = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Iconjenniecolor.jpg';
     const res = await axios.get(img, { responseType: 'arraybuffer' });
     const imgBuffer = Buffer.from(res.data);
 
@@ -152,7 +152,7 @@ const handler = async (m, { conn, text, args, command, usedPrefix, participants,
     userName = global.db.data.users[who]?.name || await conn.getName(who) || `+${onlyDigits(who.split('@')[0])}`;
   } catch { userName = `+${onlyDigits(who.split('@')[0])}`; }
 
-  const imgPath = 'https://u.pone.rs/pnksaqyp.jpg';
+  const imgPath = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes/Iconjenniecolor.jpg';
   const resImg = await axios.get(imgPath, { responseType: 'arraybuffer' });
   const imgBuffer = Buffer.from(resImg.data);
 
