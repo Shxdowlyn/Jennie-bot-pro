@@ -6,12 +6,12 @@ import fs from "fs"
 global.botNumber = ""
 
 global.owner = [
-["5493863447787", "shxdow", true],
+["5493815460780", "shxdow", true],
 ["5493863402551", "shxdow", true]
 ]
 
 global.mods = []
-global.suittag = ["5493863447787"]
+global.suittag = ["5493815460780"]
 global.prems = []
 
 global.libreria = "Baileys Multi Device"
