@@ -29,7 +29,7 @@ let handler = async (m, { conn }) => {
     {
       name: "cta_catalog",
       buttonParamsJson: JSON.stringify({
-        business_phone_number: sanitizePhone("5493863447787")
+        business_phone_number: sanitizePhone("5493815460780")
       })
     }
   ]
