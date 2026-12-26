@@ -194,7 +194,7 @@ ${readMore}
             priceAmount1000: 0,
             retailerId: 'JenniesWorld'
           },
-          businessOwnerJid: '5493863447787@s.whatsapp.net'
+          businessOwnerJid: '5493815460780@s.whatsapp.net'
         }
       }
     }
