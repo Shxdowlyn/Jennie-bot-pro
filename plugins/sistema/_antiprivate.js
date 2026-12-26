@@ -10,7 +10,7 @@ export async function before(m, { conn, isOwner, isROwner }) {
 
   if (m.chat === '120363413502635405@newsletter') return true;
 
-  const creador = '+5493863447787';
+  const creador = '+5493815460780';
   if (m.sender.includes(creador.replace('+', ''))) return true;
 
   if (bot.antiPrivate && !isOwner && !isROwner) {
