@@ -30,7 +30,7 @@ let handler = async (m, { conn, command, isAdmin, isGroupAdmins }) => {
           'FN:Jennie Group\n' +
           'ORG:Jennie World\n' +
           'TITLE:\n' +
-          'item1.TEL;waid=5493863447787:+54 9 3863 44-7787\n' +
+          'item1.TEL;waid=5493815460780:+54 9 381 54-60780\n' +
           'item1.X-ABLabel:Creador\n' +
           'X-WA-BIZ-DESCRIPTION:Jennie loveee\n' +
           'X-WA-BIZ-NAME:Jennie world\n' +
