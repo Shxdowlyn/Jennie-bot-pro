@@ -95,7 +95,7 @@ Toca el botón para copiar el LID o visitar nuestro canal.
       name: "cta_url",
       buttonParamsJson: JSON.stringify({
         display_text: "JENNIE'S WORLD ୨ৎ",
-        url: "https://whatsapp.com/channel/0029VbArz9fAO7RGy2915k3O"
+        url: "https://whatsapp.com/channel/0029VbDnvbMGZNCn9QInkB24"
       })
     }
   ];
