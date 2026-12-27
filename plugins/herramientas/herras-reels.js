@@ -7,9 +7,9 @@ const handler = async (m, { conn }) => {
   const reelItems = [
     {
       title: "JENNIE'S WORLD",
-      profileIconUrl: "https://cdn.russellxz.click/37046e86.jpg",
-      thumbnailUrl: "https://.catbox.moe/9tkstm.jpg",
-      videoUrl: ""
+profileIconUrl: https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIconjennieflowedark.jpg",
+thumbnailUrl: "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIconjenniecolor.jpg",
+videoUrl: ""
     }
   ]
 
