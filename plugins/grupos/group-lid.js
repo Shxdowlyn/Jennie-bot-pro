@@ -64,8 +64,8 @@ let handler = async (m, { conn, command, args, text, groupMetadata }) => {
     participant: '0@s.whatsapp.net'
 }
 
-  const icons = 'https://files.catbox.moe/mwhyfm.jpg'
-  const md = 'https://github.com/dev-fedexyro'
+  const icons = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIcondarkjennieshup.jpg'
+const md = 'https://github.com/Shxdowlyn/Jennie-bot-pro'
 
   const caption = `
 ୨ৎ ──── JENNIE'S WORLD ──── ୨ৎ
