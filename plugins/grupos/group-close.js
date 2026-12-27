@@ -11,8 +11,8 @@ let handler = async (m, { conn, command, isAdmin, isGroupAdmins }) => {
   let chatId = m.chat
   let action = command.toLowerCase()
 
-  const imgClose = 'https://files.catbox.moe/nnnyne.jpg'
-  const imgOpen  = 'https://files.catbox.moe/guofgb.jpg'
+  const imgClose = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIconjenniecolor.jpg'
+  const imgOpen  = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIconjennieflowedark.jpg'
 
   const selectedImage = action === 'open' ? imgOpen : imgClose
   const thumb = await (await fetch(selectedImage)).buffer()
