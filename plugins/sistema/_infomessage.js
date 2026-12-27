@@ -65,7 +65,7 @@ handler.before = async function (m, { conn, participants, groupMetadata }) {
     matchedText: ""
   }
 
-  const pp = await conn.profilePictureUrl(m.chat, 'image').catch(_ => null) || 'https://raw.githubusercontent.com/yosue891/Shadow-MD/refs/heads/main/Screenshot%202026-06-09%2016.03.08%20(1).png'
+  const pp = await conn.profilePictureUrl(m.chat, 'image').catch(_ => null) || 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIcondarkjennieshup.jpg'
 
   const nombre = `> ୨ৎ ${actorMention} ha cambiado el nombre del grupo.\n> ♡ Ahora el grupo se llama:\n> *${m.messageStubParameters?.[0] || ''}*.`
   const foto = `> ୨ৎ Se ha cambiado la imagen del grupo.\n> ♡ Acción hecha por:\n> » ${actorMention}`
