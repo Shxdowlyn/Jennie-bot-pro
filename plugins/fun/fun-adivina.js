@@ -9,7 +9,7 @@
  * música, Disney, famosos y mucho más.
  */
 
-import { database } from '../../lib/database.js'
+import { database } from '../../lib/sqlite-db.js'
 
 const TIEMPO = 45000
 const PUNTOS_WIN = 15
