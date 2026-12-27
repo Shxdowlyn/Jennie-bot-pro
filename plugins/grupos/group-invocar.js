@@ -40,7 +40,7 @@ let handler = async (m, { conn, text }) => {
     caption += `\n『♡』 JENNIE'S WORLD les da la bienvenida. 𐙚`
 
     await conn.sendMessage(chatId, {
-      image: { url: 'https://raw.githubusercontent.com/Andresv27728/dtbs/main/shadow.jpg' },
+      image: { url: 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIcondarkjennieshup.jpg' },
       caption,
       mentions: mentionIds,
       contextInfo: {
