@@ -85,7 +85,7 @@ var handler = async (m, { conn }) => {
       ['🎀 Menú principal', '/menu']
     ],
     null,
-    [[bot, 'https://whatsapp.com/channel/0029VbArz9fAO7RGy2915k3O']],
+    [[bot, 'https://whatsapp.com/channel/0029VbDnvbMGZNCn9QInkB24']],
     fkontak
   )
 }
