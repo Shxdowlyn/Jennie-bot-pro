@@ -5,7 +5,7 @@ let handler = async (m, { conn }) => {
     const botname = "JENNIE'S WORLD";
     const botname2 = 'jennie';
     const monedas = 'Pesos';
-    const banner = 'https://files.catbox.moe/7mpqeg.jpg';
+    const banner = 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIcondarkjennieshup.jpg';
     const prefijos = './#!';
 
     const canalId = '120363413502635405@newsletter';
