@@ -1,15 +1,14 @@
 
 import * as crypto from 'crypto'
-import { generateMessageID } from '@whiskeysockets/baileys'
 
 const handler = async (m, { conn }) => {
 
   const reelItems = [
     {
       title: "JENNIE'S WORLD",
-profileIconUrl: https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIconjennieflowedark.jpg",
-thumbnailUrl: "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIconjenniecolor.jpg",
-videoUrl: ""
+      profileIconUrl: "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIconjennieflowedark.jpg",
+      thumbnailUrl: "https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIconjenniecolor.jpg",
+      videoUrl: ""
     }
   ]
 
@@ -147,7 +146,8 @@ videoUrl: ""
       }
     }
   }, {})
-        await m.react?.('✅')
+
+  await m.react?.('✅')
 }
 
 handler.command = ['reels']
