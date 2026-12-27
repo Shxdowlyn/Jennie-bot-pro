@@ -2,7 +2,7 @@
 import axios from "axios"
 
 let handler = async (m, { conn, args, usedPrefix }) => {
-const pp = await conn.profilePictureUrl(m.chat, 'image').catch((_) => 'https://raw.githubusercontent.com/Andresv27728/dtbs/main/shadow.jpg')
+const pp = await conn.profilePictureUrl(m.chat, 'image').catch((_) => 'https://raw.githubusercontent.com/Shxdowlyn/Jennie-bot-pro/main/im%C3%A1genes%2FIcondarkjennieshup.jpg')
 try {
 let id = args?.[0]?.match(/\d+\-\d+@g.us/) || m.chat
 const participantesUnicos = Object.values(conn.chats[id]?.messages || {}).map((item) => item.key.participant).filter((value, index, self) => self.indexOf(value) === index)
